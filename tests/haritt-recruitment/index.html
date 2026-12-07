@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<script>
+  // Light by default; a saved choice from the toggle wins (shared by every HV Assess page)
+  (function () {
+    var t = "light";
+    try { t = localStorage.getItem("hv-theme") || "light"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<title>Haritt Recruitment Test | HV Assess</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2212%22 fill=%22%23127A4F%22/%3E%3Ccircle cx=%2216.5%22 cy=%2216.5%22 r=%225.5%22 stroke=%22%23FFFFFF%22 stroke-width=%223%22 fill=%22none%22/%3E%3Ccircle cx=%2231.5%22 cy=%2216.5%22 r=%225.5%22 stroke=%22%23FFFFFF%22 stroke-width=%223%22 fill=%22none%22/%3E%3Ccircle cx=%2216.5%22 cy=%2231.5%22 r=%225.5%22 stroke=%22%23FFFFFF%22 stroke-width=%223%22 fill=%22none%22/%3E%3Ccircle cx=%2231.5%22 cy=%2231.5%22 r=%227.5%22 fill=%22%23FFC54D%22/%3E%3Cpath d=%22M28 31.6l2.5 2.5 4.8-5%22 stroke=%22%2317231C%22 stroke-width=%222.6%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #F7FAF7;
+    --paper-raised: #EEF4EF;
+    --ink: #17231C;
+    --ink-soft: #4A5A50;
+    --ink-faint: #6F8177;
+    --line: #DCE7DF;
+    --accent: #127A4F;
+    --accent-soft: #E1F3E8;
+    --accent-ink: #0B4F33;
+    --warn: #A4552E;
+    --spark: #F4A62A;
+    --primary-text: #FFFFFF;
+    --card: #FFFFFF;
+    --accent-line: #A8D5BD;
+    --accent-ring: rgba(18, 122, 79, 0.14);
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0F1512;
+      --paper-raised: #16201B;
+      --ink: #E6F0E9;
+      --ink-soft: #A9BBAF;
+      --ink-faint: #7C9084;
+      --line: #25332B;
+      --accent: #46C98B;
+      --accent-soft: #143426;
+      --accent-ink: #BDEFD4;
+      --warn: #E09A6A;
+      --spark: #F7B84B;
+      --primary-text: #06140D;
+      --card: #141C18;
+      --accent-line: #2E6A4C;
+      --accent-ring: rgba(70, 201, 139, 0.2);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0F1512;
+    --paper-raised: #16201B;
+    --ink: #E6F0E9;
+    --ink-soft: #A9BBAF;
+    --ink-faint: #7C9084;
+    --line: #25332B;
+    --accent: #46C98B;
+    --accent-soft: #143426;
+    --accent-ink: #BDEFD4;
+    --warn: #E09A6A;
+    --spark: #F7B84B;
+    --primary-text: #06140D;
+    --card: #141C18;
+    --accent-line: #2E6A4C;
+    --accent-ring: rgba(70, 201, 139, 0.2);
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); height: 100%; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
+  #app { max-width: 640px; margin: 0 auto; padding: 48px 24px 80px; min-height: 100%; }
+  @media (max-width: 480px) { #app { padding: 32px 20px 64px; } }
+
+  .brandmark { font-size: 13px; color: var(--ink-faint); letter-spacing: 0.02em; margin-bottom: 40px; }
+
+  .brand-row { display: flex; align-items: center; gap: 8px; margin-bottom: 40px; }
+  .brand-row .brand-icon { flex: none; display: flex; }
+  .brand-row .brand-word { font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; color: var(--ink); }
+  .brand-row .brand-sep { font-size: 12px; color: var(--ink-faint); }
+  .brand-row .brand-sub { font-size: 12px; color: var(--ink-faint); letter-spacing: 0.02em; }
+  .all-tests-link { display: inline-block; font-size: 13px; color: var(--ink-faint); text-decoration: none; margin-bottom: 18px; }
+  .all-tests-link:hover { color: var(--accent); }
+  .brand-lockup { margin-bottom: 28px; }
+  .brand-lockup .brand-row { margin-bottom: 6px; }
+  .brand-lockup .brand-lockup-sub { font-size: 13px; color: var(--ink-faint); letter-spacing: 0.02em; }
+
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 36px; }
+  .fact { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 500; color: var(--accent-ink);
+    background: var(--accent-soft); border-radius: 99px; padding: 7px 13px 7px 10px; }
+  .fact svg { width: 16px; height: 16px; color: var(--accent); flex: none; }
+  .hiw-label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 12px; }
+  .howitworks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 36px; }
+  @media (max-width: 560px) { .howitworks { grid-template-columns: 1fr; } }
+  .howitworks .hiw-item { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .howitworks .hiw-icon { flex: none; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); }
+  .howitworks .hiw-item .hiw-lead { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink); margin: 0 0 4px; }
+  .howitworks .hiw-item .hiw-sub { font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); margin: 0; }
+  .start-row { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .start-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; font-size: 16.5px; }
+  .start-btn svg { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+  .start-btn:hover svg { transform: translateX(3px); }
+  .intro-note { font-size: 12.5px; color: var(--ink-faint); margin: 0 0 32px; max-width: 48ch; }
+  .start-row .intro-note { margin: 0; }
+  h1.title { font-size: 36px; line-height: 1.18; margin: 0 0 20px; font-weight: 400; max-width: 20ch; }
+  @media (max-width: 480px) { h1.title { font-size: 28px; } }
+  p.lede { font-size: 18px; color: var(--ink-soft); max-width: 48ch; margin: 0 0 32px; }
+  .rule { border: none; border-top: 1px solid var(--line); margin: 36px 0; }
+  .about-block { margin-bottom: 28px; }
+  .about-block h3 { font-size: 14px; font-weight: 600; color: var(--ink); margin: 0 0 6px; }
+  .about-block p { color: var(--ink-soft); margin: 0; font-size: 15px; }
+  .meta-row { display: flex; gap: 28px; flex-wrap: wrap; margin-bottom: 36px; }
+  .meta-item .n { font-size: 22px; font-weight: 500; }
+  .meta-item .l { font-size: 13px; color: var(--ink-faint); margin-top: 2px; }
+
+  button.primary {
+    background: var(--accent); color: var(--primary-text); border: none;
+    font-size: 16px; font-weight: 600; padding: 15px 26px; border-radius: 6px;
+    cursor: pointer; font-family: inherit;
+  }
+  button.primary { transition: filter .2s ease, transform .2s cubic-bezier(.2,.7,.2,1), box-shadow .2s ease, opacity .25s ease; }
+  button.primary:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); box-shadow: 0 6px 18px var(--accent-ring); }
+  button.primary:active:not(:disabled) { transform: translateY(0) scale(.98); box-shadow: none; }
+  button.primary:disabled { opacity: 0.4; cursor: default; }
+  button.primary:focus-visible, button.ghost:focus-visible, .opt:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px;
+  }
+  button.ghost {
+    background: none; border: 1px solid var(--line); color: var(--ink);
+    font-size: 15px; padding: 13px 22px; border-radius: 6px; cursor: pointer; font-family: inherit;
+  }
+  button.ghost { transition: background-color .2s ease, border-color .2s ease, transform .2s cubic-bezier(.2,.7,.2,1); }
+  button.ghost:hover:not(:disabled) { border-color: var(--accent-line); background: var(--paper-raised); }
+  button.ghost:active:not(:disabled) { transform: scale(.98); }
+
+  .quiz-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; font-size: 13px; color: var(--ink-faint); }
+  .progress-track { height: 4px; background: var(--line); margin-bottom: 40px; position: relative; border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 4px; background: var(--accent); border-radius: 99px; transition: width .5s cubic-bezier(.2,.7,.2,1); }
+  .q-scenario { font-size: 21px; line-height: 1.45; margin: 0 0 32px; font-weight: 500; }
+  @media (max-width: 480px) { .q-scenario { font-size: 19px; } }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; gap: 14px; align-items: center; padding: 15px 16px;
+    border: 1.5px solid var(--line); border-radius: 14px; background: var(--card);
+    text-align: left; cursor: pointer; font-family: inherit; color: var(--ink); width: 100%;
+    transition: border-color .22s ease, background-color .22s ease, box-shadow .22s ease, transform .18s cubic-bezier(.2,.7,.2,1);
+  }
+  .opt:hover { border-color: var(--accent-line); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(20, 60, 40, 0.06); }
+  .opt:active { transform: scale(.99); }
+  .opt.selected { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 4px var(--accent-ring); transform: none; }
+  .opt .letter {
+    flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--paper);
+    display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 600; color: var(--ink-faint);
+    transition: background-color .22s ease, border-color .22s ease, color .22s ease;
+  }
+  .opt:hover .letter { border-color: var(--accent-line); color: var(--accent); }
+  .opt.selected .letter { background: var(--accent); border-color: var(--accent); color: var(--primary-text); animation: hv-pop .32s cubic-bezier(.2,.7,.2,1); }
+  .opt .opt-text { flex: 1; font-size: 15.5px; color: var(--ink-soft); line-height: 1.5; transition: color .22s ease; }
+  .opt.selected .opt-text { color: var(--ink); }
+  .opt .opt-check { flex: none; color: var(--accent); opacity: 0; transform: scale(.5); transition: opacity .22s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
+  .opt.selected .opt-check { opacity: 1; transform: scale(1); }
+  @keyframes hv-pop { 0% { transform: scale(.8); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+  /* Screen and question entrances */
+  #app.enter > * { animation: hv-rise .45s cubic-bezier(.2,.7,.2,1) both; }
+  #app.enter > *:nth-child(2) { animation-delay: .04s; }
+  #app.enter > *:nth-child(3) { animation-delay: .08s; }
+  #app.enter > *:nth-child(4) { animation-delay: .12s; }
+  #app.enter > *:nth-child(n+5) { animation-delay: .16s; }
+  #app.enter.quiz > .brand-row, #app.enter.quiz > .quiz-header, #app.enter.quiz > .progress-track, #app.enter.quiz > .options { animation: none; }
+  #app.enter .opt { animation: hv-rise .4s cubic-bezier(.2,.7,.2,1) both; }
+  #app.enter .opt:nth-child(2) { animation-delay: .05s; }
+  #app.enter .opt:nth-child(3) { animation-delay: .1s; }
+  #app.enter .opt:nth-child(4) { animation-delay: .15s; }
+  .bar-fill { animation: hv-grow .9s cubic-bezier(.2,.7,.2,1) both; transform-origin: left; }
+  @keyframes hv-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 40px; }
+  .nav-row .spacer { flex: 1; }
+
+  .confirm-box { border: 1px solid var(--line); padding: 24px; border-radius: 6px; background: var(--paper-raised); }
+  .confirm-box p { color: var(--ink-soft); margin: 0 0 20px; }
+
+  .field { margin-bottom: 22px; }
+  .field label { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+  .field .hint { font-size: 12.5px; color: var(--ink-faint); margin-top: 6px; }
+  .field input[type="text"], .field input[type="number"], .field select {
+    width: 100%; font-family: inherit; font-size: 16px; color: var(--ink);
+    background: var(--paper); border: 1px solid var(--line); border-radius: 6px;
+    padding: 13px 14px; appearance: none;
+  }
+  .field select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236F8177' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat; background-position: right 14px center;
+  }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-ring); }
+  .field-error { font-size: 12.5px; color: var(--warn); margin-top: 6px; }
+  .profession-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 420px) { .profession-grid { grid-template-columns: 1fr; } }
+  .prof-opt {
+    border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px;
+    background: none; color: var(--ink); font-family: inherit; font-size: 14.5px;
+    text-align: left; cursor: pointer; border-radius: 10px; background: var(--card);
+    transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease, transform .18s cubic-bezier(.2,.7,.2,1);
+  }
+  .prof-opt:hover { border-color: var(--accent-line); transform: translateY(-1px); }
+  .prof-opt:active { transform: scale(.98); }
+  .prof-opt.selected { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); transform: none; }
+  .field input, .field select { transition: border-color .2s ease, box-shadow .2s ease; }
+  .privacy-note { font-size: 12.5px; color: var(--ink-faint); margin-top: 30px; max-width: 50ch; }
+
+  .score-hero { text-align: left; margin-bottom: 8px; }
+  .score-big { font-size: 68px; font-weight: 500; line-height: 1; letter-spacing: -0.01em; }
+  .score-tier { font-size: 17px; color: var(--ink-soft); margin-top: 10px; max-width: 52ch; }
+
+  .download-box {
+    margin-top: 28px; padding: 20px; border: 1px solid var(--line); border-radius: 6px;
+    background: var(--paper-raised); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .download-box p { margin: 0; font-size: 14px; color: var(--ink-soft); max-width: 34ch; }
+  .download-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 340px; }
+  .download-actions button { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .download-or { font-size: 12px; color: var(--ink-faint); text-align: center; margin: 4px 0 -2px; }
+  .download-status { font-size: 13px; color: var(--ink-faint); margin-top: 8px; }
+
+  .sc-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 14px; border: 1px solid var(--line); background: var(--paper-raised); box-shadow: 0 14px 34px -20px rgba(12,40,26,.5); }
+  .sc-save { margin-top: 14px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  .sc-save .sc-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+  .sc-save .field { flex: 1 1 220px; margin: 0; }
+  .sc-save h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+  .sc-save .sc-note { font-size: 12.5px; color: var(--ink-faint); margin: 10px 0 0; }
+  .sc-save .sc-done { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 14px; color: var(--ink-soft); }
+  .sc-save .sc-done b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); }
+  .sc-save .sc-tick { width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+  .sc-linkbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; text-decoration: underline; }
+  .full-results { margin-top: 28px; border-top: 1px solid var(--line); }
+  .full-results > summary { list-style: none; cursor: pointer; padding: 18px 0; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+  .full-results > summary::-webkit-details-marker { display: none; }
+  .full-results > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); transition: transform .2s ease; }
+  .full-results[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .full-results > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  .full-inner { padding-top: 4px; }
+  .sc-offer .primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  @media (max-width: 480px) { .sc-offer .primary { width: 100%; } }
+  .sc-offer { margin-top: 16px; padding: 20px; border: 1px solid var(--accent-line); border-radius: 12px; background: var(--card); }
+  .sc-offer-top { display: flex; gap: 14px; align-items: flex-start; }
+  .sc-offer-icon { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+  .sc-offer h3 { margin: 0 0 4px; font-size: 19px; font-weight: 500; }
+  .sc-offer p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .sc-offer .field { margin: 16px 0 10px; }
+  .sc-offer .sc-note { font-size: 12.5px; color: var(--ink-faint); margin: 0 0 14px; }
+  .sc-offer .sc-fine { font-size: 12px; color: var(--ink-faint); margin: 12px 0 0; }
+  .sc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .sc-actions button { display: inline-flex; align-items: center; gap: 8px; }
+  .sc-issued { margin-top: 16px; }
+
+  .dims { margin-top: 44px; display: flex; flex-direction: column; gap: 22px; }
+  .dim-row .dim-top { display: flex; justify-content: space-between; font-size: 14.5px; margin-bottom: 7px; }
+  .dim-row .dim-name { font-weight: 600; }
+  .dim-row .dim-score { color: var(--ink-faint); }
+  .bar-track { height: 8px; background: var(--line); border-radius: 6px; overflow: hidden; }
+  .bar-fill { height: 8px; background: var(--accent); border-radius: 6px; }
+  .dim-row .dim-explain { font-size: 14px; color: var(--ink-soft); margin-top: 8px; }
+
+  .section-label { font-size: 13px; color: var(--ink-faint); margin: 48px 0 14px; }
+  .callout-group { display: flex; flex-direction: column; gap: 18px; }
+  .callout { border-left: 2px solid var(--accent); padding: 2px 0 2px 16px; }
+  .callout.low { border-left-color: var(--warn); }
+  .callout h4 { margin: 0 0 4px; font-size: 15px; }
+  .callout p { margin: 0; color: var(--ink-soft); font-size: 14.5px; }
+
+  .narrative { color: var(--ink-soft); font-size: 16px; max-width: 60ch; }
+  .narrative p { margin: 0 0 16px; }
+
+  .review-item { border-top: 1px solid var(--line); padding: 22px 0; }
+  .review-item .review-q-label { font-size: 12.5px; color: var(--ink-faint); margin-bottom: 6px; }
+  .review-item .review-q-text { font-size: 16px; font-weight: 500; margin: 0 0 12px; }
+  .review-item .review-answer-label { font-size: 12px; color: var(--ink-faint); margin-bottom: 3px; }
+  .review-item .review-answer-text { font-size: 14.5px; color: var(--ink); margin: 0 0 10px; padding: 10px 12px; background: var(--paper-raised); border-radius: 6px; }
+  .review-item .review-insight { font-size: 13.5px; color: var(--ink-soft); }
+  .review-item .review-insight strong { color: var(--ink); font-weight: 600; }
+
+  .actions-row { display: flex; gap: 12px; margin-top: 52px; flex-wrap: wrap; }
+  .fine-print { margin-top: 56px; font-size: 12.5px; color: var(--ink-faint); max-width: 60ch; }
+  .plan-card { border-top: 1px solid var(--line); padding: 24px 0 8px; }
+  .plan-card h4 { margin: 0 0 4px; font-size: 18px; font-weight: 500; }
+  .plan-card .plan-score { font-size: 13px; color: var(--ink-faint); margin-bottom: 14px; }
+  .plan-card .plan-why { font-size: 14.5px; color: var(--ink-soft); margin: 0 0 14px; }
+  .plan-card .plan-daily { font-size: 14.5px; color: var(--ink); background: var(--accent-soft); padding: 12px 14px; border-radius: 6px; margin: 0 0 16px; }
+  .plan-card .plan-daily strong { color: var(--accent-ink); }
+  .plan-weeks { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+  .plan-week { display: flex; gap: 14px; align-items: flex-start; }
+  .plan-week .wk { flex: none; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); width: 58px; padding-top: 2px; }
+  .plan-week .wk-text { font-size: 14.5px; color: var(--ink-soft); }
+  .plan-card .plan-progress { font-size: 13.5px; color: var(--ink-soft); border-left: 2px solid var(--accent); padding-left: 12px; margin: 0 0 8px; }
+  .plan-card .plan-progress strong { color: var(--ink); }
+  .plan-closing { font-size: 14px; color: var(--ink-soft); margin-top: 22px; padding: 16px; border: 1px solid var(--line); border-radius: 6px; }
+  .hidden { display: none !important; }
+  .theme-toggle {
+    position: fixed; z-index: 10;
+    top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(14px + env(safe-area-inset-right, 0px));
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--paper-raised); color: var(--ink); border: 1px solid var(--line);
+    cursor: pointer; padding: 0; transition: border-color 0.15s ease, color 0.15s ease;
+  }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .theme-toggle .icon-sun { display: none; }
+  :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+  :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+  /* Theme switch: the new theme is revealed in a circle from the toggle (no colour cross-fade, so nothing turns grey or blinks) */
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+  .theme-toggle svg { transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .theme-toggle:active svg { transform: rotate(40deg) scale(.9); }
+  @keyframes hv-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes hv-fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
+  }
+
+  /* HV Assess wordmark: Outfit, rounded geometric to match the icon */
+  .brand-word { font-family: "Outfit", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important; font-size: 17px !important; font-weight: 700 !important; letter-spacing: 0.04em !important; color: var(--ink) !important; line-height: 1; }
+  .brand-word .brand-accent { color: var(--accent); font-weight: 600; }
+
+  /* Partner co-branding: HV Assess portal, Haritt as recruitment partner */
+  .pmark{display:inline-flex;align-items:center;gap:8px}
+  .pdiv{width:1px;height:18px;background:var(--line);margin:0 6px 0 4px}
+  .pmark img{width:20px;height:20px;border-radius:50%}
+  .pname{font:700 12.5px/1 Outfit,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-soft);border-radius:99px;padding:6px 12px;margin:0 0 14px}
+  .partner-foot{display:flex;align-items:center;gap:10px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-faint)}
+  .partner-foot b{color:var(--ink-soft);font-weight:600}
+  .brand-row{flex-wrap:nowrap}
+  @media (max-width:560px){.brand-row:not(.quiz-top){padding-right:50px}}
+  .quiz-top{display:flex;align-items:center}
+  .quiz-top .spacer{flex:1}
+  .qtimer{display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;padding:7px 12px;border-radius:99px;background:var(--accent-soft);color:var(--ink);transition:background-color .3s,color .3s}
+  .qtimer.low{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+  #app.quiz .quiz-top{position:sticky;top:0;z-index:5;background:var(--paper);padding:12px 0;margin-top:-12px}
+  .dots{display:flex;flex-wrap:wrap;gap:6px;margin:28px 0 0}
+  .dots button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink-faint);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;padding:0}
+  .dots button.done{background:var(--accent-soft);color:var(--ink);border-color:var(--accent-line)}
+  .dots button.cur{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-ring);color:var(--ink)}
+  .done-ic{width:56px;height:56px;border-radius:16px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;margin:0 0 22px;color:var(--accent)}
+  .linkish{background:none;border:0;color:var(--ink-soft);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+  .spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:hgsp .7s linear infinite;vertical-align:-2px;margin-right:8px}
+  @keyframes hgsp{to{transform:rotate(360deg)}}
+  .hidden{display:none}
+  body:has(#app.quiz) .theme-toggle{display:none}
+
+</style>
+</head>
+<body>
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Dark mode">
+  <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+  <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+</button>
+<div id="app"></div>
+<script>
+/* Joining backend. JOIN_API = fast Cloudflare edge ("haritt-join" Worker) in front of the Apps Script.
+   If the edge cannot be reached, calls go straight to the Apps Script (JOIN_SCRIPT). */
+window.HVA_API = "https://assess.thehvverse.com/api/v1/session";
+window.JOIN_API = "https://haritt-join.harittgroup.workers.dev";
+window.JOIN_SCRIPT = "https://script.google.com/macros/s/AKfycbyjVZM40H9UKE_JgpAjn1R288XZTc94V74XshoqFqgKWycPcqXh4423V-1Oc9f5AU-OFw/exec";
+window.joinFetch = function (body) {
+  var o = function (u) { return fetch(u, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }); };
+  var s = function () { return fetch(window.HVA_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({}, body, { partner: "haritt", test: "recruitment-test", action: String(body.action).replace(/^qz_/, "") })) }).then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }); };
+  return s().catch(function () { return o(window.JOIN_API); }).catch(function () { return o(window.JOIN_SCRIPT); });
+};
+
+</script>
+<script>
+(function(){
+/* Engine: HV Assess test app (tests/maturity-assessment), same screens and flow */
+let QUESTIONS = [];
+let answers = [];
+let times = [];
+let timerQuestionIndex = -1;
+let questionStartTs = null;
+let current = 0;
+let screen = "landing";
+let lastProgressPct = 0;
+let showRetakeNotice = false, testStartedAt = 0;
+const track = () => {};
+function shuffleArray(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+function recordTime(idx){
+  if (timerQuestionIndex === idx && questionStartTs !== null) {
+    times[idx] = (Date.now() - questionStartTs) / 1000;
+  }
+}
+function escapeAttr(s){ return (s || "").replace(/"/g, "&quot;"); }
+const app = document.getElementById("app");
+function render(){
+  if (screen === "landing") renderLanding();
+  else if (screen === "intake") renderIntake();
+  else if (screen === "msg") renderMsg();
+  else if (screen === "quiz") renderQuiz();
+  else if (screen === "confirm") renderConfirm();
+  else if (screen === "results") renderResults();
+  app.classList.remove("enter");
+  void app.offsetWidth; // restart the entrance animation
+  app.classList.add("enter");
+  app.classList.toggle("quiz", screen === "quiz");
+  clearTimeout(render._t);
+  render._t = setTimeout(() => app.classList.remove("enter"), 800);
+  window.scrollTo(0,0);
+}
+function renderLanding(){
+  const notice = showRetakeNotice;
+  showRetakeNotice = false;
+  app.innerHTML = `
+    ${brandHeader()}
+    ${notice ? `<p class="intro-note" style="color:var(--accent-ink);background:var(--accent-soft);padding:10px 14px;border-radius:3px;max-width:48ch;">A new set of situations has been selected for this assessment.</p>` : ``}
+    <p class="eyebrow">Partner assessment</p>
+    <h1 class="title serif">Haritt Recruitment Test</h1>
+    <p class="lede">${INFO ? "Hi " + INFO.name + ". " : ""}A test on Haritt, its ventures, products and how it works. Answer from what you have learned.</p>
+
+    <div class="facts">
+      <span class="fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><path d="M12 18h.01"/><circle cx="12" cy="12" r="9"/></svg>${INFO ? INFO.total : 44} questions</span>
+      <span class="fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${INFO ? INFO.min : 30} minutes, one attempt</span>
+      <span class="fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>No negative marking</span>
+      <span class="fact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>Pass mark ${INFO ? INFO.pass : 75}%</span>
+    </div>
+
+    <div class="hiw-label">Before you start</div>
+    <div class="howitworks">
+      <div class="hiw-item"><span class="hiw-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2.2h5c.1-1 .5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><div>
+        <p class="hiw-lead">One correct answer each.</p>
+        <p class="hiw-sub">Questions and options are in a different order for everyone.</p></div>
+      </div>
+      <div class="hiw-item"><span class="hiw-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><div>
+        <p class="hiw-lead">Answer every question.</p>
+        <p class="hiw-sub">No negative marking. You can go back and change answers before you submit.</p></div>
+      </div>
+      <div class="hiw-item"><span class="hiw-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><div>
+        <p class="hiw-lead">Answer on your own.</p>
+        <p class="hiw-sub">No searching or asking anyone. Leaving the page is noted.</p></div>
+      </div>
+      <div class="hiw-item"><span class="hiw-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div>
+        <p class="hiw-lead">The timer cannot be paused.</p>
+        <p class="hiw-sub">Answers save as you go. When time ends, they are submitted automatically.</p></div>
+      </div>
+    </div>
+
+    <div class="start-row">
+      <button class="primary start-btn" id="start-btn">Start test
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="intro-note">Your result goes only to the Haritt recruitment team. They will share the next step with you.</p>
+    </div>
+    <div class="partner-foot">${brandIconSVG(18)}<span><b>HV Assess</b> is the official assessment partner of <b>Haritt</b> recruitment. Private and confidential.</span></div>
+  `;
+  document.getElementById("start-btn").addEventListener("click", (ev) => { if (V) startTest(ev.currentTarget); else { screen = "intake"; render(); } });
+}
+function renderQuiz(){
+  const q = QUESTIONS[current];
+  const selected = answers[current];
+  const pct = Math.round((current / QUESTIONS.length) * 100);
+
+  if (timerQuestionIndex !== current) {
+    questionStartTs = Date.now();
+    timerQuestionIndex = current;
+  }
+
+  app.innerHTML = `
+    <div class="brand-row quiz-top" style="margin-bottom:22px;"><span class="brand-icon">${brandIconSVG(20)}</span><span class="brand-word">HV <span class="brand-accent">ASSESS</span></span>${partnerMark()}<span class="spacer"></span>${timerHtml()}</div>
+    <div class="quiz-header"><span>Question ${current+1} of ${QUESTIONS.length}</span><span id="cnt">${answers.filter(a => a !== null).length} answered</span></div>
+    <div class="progress-track"><div class="progress-fill" style="width:${lastProgressPct}%"></div></div>
+    <p class="q-scenario serif">${q.text}</p>
+    <div class="options" id="options-list">
+      ${q.options.map((o,i) => `
+        <button class="opt ${selected===i?'selected':''}" data-idx="${i}">
+          <span class="letter">${String.fromCharCode(65+i)}</span>
+          <span class="opt-text">${o.text}</span>
+          <svg class="opt-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </button>`).join("")}
+    </div>
+    <div class="nav-row">
+      <button class="ghost" id="back-btn" ${current===0?'disabled style="opacity:0.4;cursor:default;"':''}>Back</button>
+      <div class="spacer"></div>
+      <button class="primary" id="next-btn">${current===QUESTIONS.length-1 ? 'Review & submit' : 'Next'}</button>
+    </div>
+  `;
+
+  const fill = app.querySelector(".progress-fill");
+  requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = pct + "%"; }));
+  lastProgressPct = pct;
+
+  // Selecting an option updates in place (no re-render), so the transition can play
+  const optButtons = app.querySelectorAll(".opt");
+  const nextBtn = document.getElementById("next-btn");
+  optButtons.forEach(btn => {
+    btn.setAttribute("aria-pressed", btn.classList.contains("selected") ? "true" : "false");
+    btn.addEventListener("click", () => {
+      answers[current] = parseInt(btn.dataset.idx, 10);
+      optButtons.forEach(b => {
+        const on = b === btn;
+        b.classList.toggle("selected", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      nextBtn.disabled = false;
+      document.getElementById("cnt").textContent = answers.filter(a => a !== null).length + " answered";
+      queueSave();
+    });
+  });
+  document.getElementById("back-btn").addEventListener("click", () => {
+    if (current > 0) { recordTime(current); current--; render(); }
+  });
+  document.getElementById("next-btn").addEventListener("click", () => {
+    recordTime(current);
+    if (current === QUESTIONS.length - 1) { screen = "confirm"; render(); }
+    else { current++; render(); }
+  });
+}
+function renderConfirm(){
+  const answeredCount = answers.filter(a => a !== null).length;
+  app.innerHTML = `
+    ${brandHeader()}
+    <h1 class="title serif">Submit your answers?</h1>
+    <div class="confirm-box">
+      <p>You've answered ${answeredCount} of ${QUESTIONS.length} questions.${answeredCount < QUESTIONS.length ? ` <b>${QUESTIONS.length - answeredCount} not answered.</b> There is no negative marking, so it is worth answering them.` : ``} After you submit, you cannot change your answers.</p>
+      <div class="actions-row" style="margin-top:0;">
+        <button class="ghost" id="review-btn">Go back and check</button>
+        <button class="primary" id="submit-btn">Submit</button></div><p class="field-error" id="sub-err" style="margin-top:12px"></p><div style="display:none">
+      </div>
+    </div>
+  `;
+  document.getElementById("review-btn").addEventListener("click", () => { screen = "quiz"; const f = answers.indexOf(null); current = f < 0 ? QUESTIONS.length - 1 : f; render(); });
+  document.getElementById("submit-btn").addEventListener("click", (ev) => { submitTest(false, ev.currentTarget); });
+}
+function brandIconSVG(size){
+  size = size || 20;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect width="48" height="48" rx="12" fill="#127A4F"/><circle cx="16.5" cy="16.5" r="5.5" stroke="#FFFFFF" stroke-width="3" fill="none"/><circle cx="31.5" cy="16.5" r="5.5" stroke="#FFFFFF" stroke-width="3" fill="none"/><circle cx="16.5" cy="31.5" r="5.5" stroke="#FFFFFF" stroke-width="3" fill="none"/><circle cx="31.5" cy="31.5" r="7.5" fill="#FFC54D"/><path d="M28 31.6l2.5 2.5 4.8-5" stroke="#17231C" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function partnerMark(){ return `<span class="pmark"><span class="pdiv" aria-hidden="true"></span><img src="../../assets/icons/haritt-partner.png" alt=""><span class="pname">Haritt</span></span>`; }
+function brandHeader(subtitle){
+  return `<div class="brand-row">
+    <span class="brand-icon">${brandIconSVG(22)}</span>
+    <span class="brand-word">HV <span class="brand-accent">ASSESS</span></span>
+    ${partnerMark()}
+  </div>`;
+}
+
+/* ---------- Haritt company knowledge test, built on the HV Assess test app ----------
+   Questions come from the joining backend (answers never reach the browser). Scoring and result: team only. */
+const PQ = new URLSearchParams(location.search), ID = PQ.get("id") || "", TK = PQ.get("t") || "", VK = "hg-qz-" + ID;
+let V = ""; try { V = sessionStorage.getItem(VK) || ""; } catch (e) {}
+let INFO = null, endAt = 0, tick = null, dirty = false, saveT = null, blurN = 0, busy = false, finished = false, codeSentTo = "", MSG = null;
+const ERR = { link: "This link is not valid. Please use the link from your email.", bad_code: "That code is not right. Please check and try again.", locked: "Too many wrong codes. Please wait an hour and try again.", wait: "Too many codes sent. Please wait an hour.", code: "Your session ended. Please reload the page.", network: "Could not connect. Check your internet and try again." };
+const api = (a, x) => joinFetch(Object.assign({ action: a, id: ID, t: TK, v: V }, x || {}));
+const leftMs = () => Math.max(0, endAt - Date.now());
+const fmtT = ms => { let s = Math.ceil(ms / 1000), m = Math.floor(s / 60); s %= 60; return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s; };
+function timerHtml(){ return endAt && !finished ? `<span class="qtimer${leftMs() <= 300000 ? ' low' : ''}" id="qtimer" role="timer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="qtl">${fmtT(leftMs())}</span></span>` : ""; }
+function busyBtn(b, t){ if (!b) return; b.disabled = true; b._h = b.innerHTML; b.innerHTML = '<span class="spin"></span>' + t; }
+function freeBtn(b){ if (b && b._h) { b.disabled = false; b.innerHTML = b._h; } }
+function showMsg(title, text, ok){ MSG = { title, text, ok }; screen = "msg"; render(); }
+function renderMsg(){
+  app.innerHTML = `${brandHeader()}${MSG.ok ? `<div class="done-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>` : ``}
+    <h1 class="title serif">${MSG.title}</h1><p class="lede">${MSG.text}</p>${MSG.ok ? `<p class="intro-note">You can close this page now.</p>` : ``}`;
+}
+function renderDone(){ finished = true; endAt = 0; clearInterval(tick); showMsg("Thank you" + (INFO ? ", " + escapeAttr(INFO.name) : "") + ". Your test is submitted.", "Your answers have reached the Haritt team. They will share the next step with you soon.", true); }
+/* the HV Assess "intake" step becomes: confirm it is you with an email code */
+function renderIntake(){
+  app.innerHTML = `
+    ${brandHeader()}
+    <h1 class="title serif">First, confirm it is you.</h1>
+    <p class="lede">${codeSentTo ? "We sent a 6-digit code to " + codeSentTo + ". It works for 15 minutes." : "We will send a 6-digit code to your email."}</p>
+    ${codeSentTo ? `<div class="field"><label for="f-code">Code</label><input type="text" id="f-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" style="letter-spacing:.3em;font-size:20px"></div>` : ``}
+    <div id="intake-error" class="field-error hidden"></div>
+    <button class="primary" id="intake-next-btn">${codeSentTo ? "Continue" : "Send code"}</button>
+    ${codeSentTo ? `<p class="privacy-note"><button class="linkish" id="resend">Send a new code</button></p>` : ``}
+  `;
+  const err = m => { const e = document.getElementById("intake-error"); e.textContent = m; e.classList.remove("hidden"); };
+  const btn = document.getElementById("intake-next-btn"), inp = document.getElementById("f-code");
+  if (inp) { inp.focus(); inp.addEventListener("input", () => { inp.value = inp.value.replace(/\D/g, "").slice(0, 6); if (inp.value.length === 6) btn.click(); }); }
+  const rs = document.getElementById("resend");
+  if (rs) rs.addEventListener("click", () => { rs.textContent = "Sending…"; api("qz_code").then(() => { rs.textContent = "New code sent"; }).catch(() => { rs.textContent = "Send a new code"; }); });
+  btn.addEventListener("click", () => {
+    if (btn.disabled) return;
+    if (!codeSentTo) { busyBtn(btn, "Sending…"); api("qz_code").then(r => { if (!r.ok) throw r; codeSentTo = r.email; renderIntake(); }).catch(r => { freeBtn(btn); err(ERR[r && r.error] || ERR.network); }); return; }
+    if (inp.value.length !== 6) { err("Enter all 6 digits."); return; }
+    busyBtn(btn, "Checking…");
+    api("qz_check", { code: inp.value }).then(r => { if (!r.ok) throw r; V = r.v; try { sessionStorage.setItem(VK, V); } catch (e) {} INFO = r.info;
+      if (INFO.state === "done") return renderDone(); startTest(btn); }).catch(r => { freeBtn(btn); err(ERR[r && r.error] || ERR.network); });
+  });
+}
+function startTest(btn){
+  busyBtn(btn, "Starting…");
+  api("qz_start", { ua: navigator.userAgent }).then(r => {
+    if (!r.ok) throw r; if (r.done) return renderDone();
+    QUESTIONS = r.paper.map((q, i) => ({ id: i, text: escapeAttr(q.text), options: q.options.map(o => ({ text: escapeAttr(o) })) }));
+    answers = r.ans.map(a => a >= 0 ? a : null); times = new Array(QUESTIONS.length).fill(null);
+    endAt = Date.now() + r.left; const f = answers.indexOf(null); current = f < 0 ? QUESTIONS.length - 1 : f;
+    clearInterval(tick); tick = setInterval(onTick, 1000);
+    document.addEventListener("visibilitychange", () => { if (document.hidden && !finished) { blurN++; dirty = true; saveNow(); } });
+    window.addEventListener("beforeunload", e => { if (!finished) { saveNow(); e.preventDefault(); e.returnValue = ""; } });
+    screen = "quiz"; render();
+  }).catch(r => { freeBtn(btn); if (screen === "intake") { const e = document.getElementById("intake-error"); e.textContent = ERR[r && r.error] || ERR.network; e.classList.remove("hidden"); } else showMsg("Something is not right.", ERR[r && r.error] || ERR.network); });
+}
+function onTick(){ const el = document.getElementById("qtl"), ms = leftMs(); if (el) { el.textContent = fmtT(ms); document.getElementById("qtimer").classList.toggle("low", ms <= 300000); } if (ms <= 0 && !finished) { clearInterval(tick); submitTest(true); } }
+const payload = () => answers.map(a => a === null ? -1 : a);
+function saveNow(){ if (!dirty || finished) return; dirty = false; const b = blurN; blurN = 0; api("qz_save", { ans: payload(), blur: b }).catch(() => { dirty = true; blurN += b; }); }
+function queueSave(){ dirty = true; clearTimeout(saveT); saveT = setTimeout(saveNow, 1500); }
+function submitTest(auto, btn){
+  if (busy) return; busy = true; clearTimeout(saveT);
+  if (auto) showMsg("Time is up.", '<span class="spin"></span>Submitting your answers…');
+  else busyBtn(btn, "Submitting…");
+  const go = n => api("qz_submit", { ans: payload(), blur: blurN, auto: !!auto }).then(r => { if (!r.ok && !r.done) throw r; renderDone(); }).catch(r => {
+    if (r && r.error && r.error !== "network" && r.error !== "server") { busy = false; showMsg("Something is not right.", ERR[r.error] || ERR.network); return; }
+    if (n < 5) setTimeout(() => go(n + 1), 2000 * (n + 1)); else { busy = false; freeBtn(btn); const e = document.getElementById("sub-err"); if (e) e.textContent = ERR.network; else showMsg("Could not submit.", ERR.network + " Your answers are saved."); } });
+  go(0);
+}
+function boot(){
+  if (!ID || !TK) return showMsg("Something is not right.", ERR.link);
+  app.innerHTML = brandHeader() + '<p class="lede"><span class="spin"></span>Loading…</p>';
+  api("qz_view").then(r => { if (!r.ok) return showMsg("Something is not right.", ERR[r.error] || ERR.network); INFO = r.info;
+    if (INFO.state === "done") return renderDone();
+    if (r.need === "code") { V = ""; if (INFO.state === "running") { screen = "intake"; return render(); } screen = "landing"; return render(); }
+    if (INFO.state === "running") return startTest(null);
+    screen = "landing"; render(); }).catch(() => showMsg("Something is not right.", ERR.network));
+}
+
+boot();
+})();
+</script>
+<script>
+  (function () {
+    var btn = document.getElementById("theme-toggle"), root = document.documentElement;
+    function sync() {
+      var dark = root.getAttribute("data-theme") === "dark";
+      btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      btn.title = dark ? "Light mode" : "Dark mode";
+    }
+    btn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      function apply() {
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("hv-theme", next); } catch (e) {}
+        sync();
+      }
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!document.startViewTransition || reduce) { apply(); return; }
+      var r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      document.startViewTransition(apply).ready.then(function () {
+        root.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + end + "px at " + x + "px " + y + "px)"] },
+          { duration: 500, easing: "cubic-bezier(.2,.7,.2,1)", pseudoElement: "::view-transition-new(root)" });
+      }).catch(function () {});
+    });
+    sync();
+  })();
+</script>
+</body>
+</html>
