@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<title>Partner Console | HV Assess</title>
+<script>try{var t=localStorage.getItem("hv-theme");document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")}catch(e){}</script>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/icon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F7FAF7;--card:#fff;--raised:#EEF4EF;--ink:#17231C;--soft:#4A5A50;--faint:#6F8177;--line:#DCE7DF;--accent:#127A4F;--accent-soft:#E1F3E8;--on:#fff;--warn:#A4552E;--warn-soft:#F8E9DF;--shadow:0 1px 2px rgba(18,60,40,.05)}
+:root[data-theme=dark]{--paper:#0F1512;--card:#141C18;--raised:#16201B;--ink:#E6F0E9;--soft:#A9BBAF;--faint:#7C9084;--line:#25332B;--accent:#46C98B;--accent-soft:#143426;--on:#06140D;--warn:#E09A6A;--warn-soft:#33221A;--shadow:none}
+*{box-sizing:border-box}html,body{min-height:100%}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit}a{color:var(--accent)}
+.hide{display:none!important}
+/* sign in */
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px}
+.gbox{width:100%;max-width:400px}
+.gbrand{display:flex;align-items:center;gap:10px;font:700 20px Outfit,sans-serif;letter-spacing:.03em;margin-bottom:28px}.gbrand img{width:30px;height:30px;border-radius:8px}.gbrand span{color:var(--accent)}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.gcard h1{font-size:22px;margin:0 0 6px;letter-spacing:-.01em}.gcard p{margin:0 0 18px;color:var(--faint)}
+.gfoot{margin-top:18px;font-size:12.5px;color:var(--faint);text-align:center}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--soft);margin:14px 0 6px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:14px Inter,sans-serif;outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:110px;resize:vertical}
+.btn{background:var(--accent);color:var(--on);border:0;border-radius:9px;padding:10px 16px;font-weight:600;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;transition:filter .15s,transform .1s}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(1px)}.btn[disabled]{opacity:.6;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--accent);color:var(--accent);filter:none}
+.btn.danger{background:transparent;color:var(--warn);border:1px solid var(--line)}.btn.danger:hover{border-color:var(--warn)}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:8px}.btn.full{width:100%;margin-top:18px}
+.err{color:var(--warn);font-size:13px;margin-top:10px;min-height:1px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px}@keyframes sp{to{transform:rotate(360deg)}}
+/* app */
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+aside{border-right:1px solid var(--line);background:var(--card);padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:8px;padding:4px 8px 16px;font:700 16px Outfit,sans-serif;letter-spacing:.02em}.brand img{width:24px;height:24px;border-radius:7px}.brand span{color:var(--accent)}.brand em{font:500 11px Inter;color:var(--faint);font-style:normal;margin-left:auto}
+.org{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:12px;position:relative}
+.org .lg,.lgx{width:32px;height:32px;border-radius:22%;flex:none;object-fit:cover;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700}
+.org b{display:block;font-size:14px;line-height:1.3}.org small{color:var(--faint);font-size:12px}
+.org select{position:absolute;inset:0;opacity:0;cursor:pointer}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{all:unset;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--soft);cursor:pointer;font-weight:500;transition:background .15s,color .15s}
+nav button:hover{background:var(--raised);color:var(--ink)}nav button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav svg{width:18px;height:18px;flex:none}
+.me{margin-top:auto;font-size:12px;color:var(--faint);padding:10px 8px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.me .row2{display:flex;gap:6px}
+main{padding:28px 36px 70px;min-width:0}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+h1.t{font:600 24px Inter;margin:0;letter-spacing:-.01em}.head p{margin:4px 0 0;color:var(--faint)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}.kpi small{color:var(--faint);font-size:12.5px}.kpi b{display:block;font-size:24px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.tools input{max-width:280px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:500;cursor:pointer;color:var(--soft)}.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on)}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:12px;font-weight:600;color:var(--faint);padding:11px 16px;border-bottom:1px solid var(--line);background:var(--raised);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}td small{display:block;color:var(--faint);font-size:12px}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--raised)}
+td.r{text-align:right;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--raised);color:var(--soft);white-space:nowrap}
+.pill.ok{background:var(--accent-soft);color:var(--accent)}.pill.no{background:var(--warn-soft);color:var(--warn)}
+.empty{padding:36px 20px;text-align:center;color:var(--faint)}.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.tcard{padding:18px;display:flex;flex-direction:column;gap:10px}.tcard h3{margin:0;font-size:16px}.tcard p{margin:0;color:var(--faint);font-size:13px}
+.meta{display:flex;gap:14px;color:var(--soft);font-size:13px;flex-wrap:wrap}.tcard .acts{margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row small{display:block;color:var(--faint)}
+.sec{margin:26px 0 10px;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+code,pre{font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--raised);border-radius:6px}code{padding:2px 7px}pre{padding:14px 16px;overflow:auto;margin:0;border:1px solid var(--line);white-space:pre}
+.ans{padding:14px 18px;border-bottom:1px solid var(--line)}.ans:last-child{border:0}.ans b{display:block;font-weight:500;margin-bottom:3px}.ans .x{color:var(--warn);font-size:13px}.ans .c{color:var(--accent);font-size:13px}.ans .n{color:var(--faint);font-size:12px;margin-right:6px;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:99px;background:var(--raised);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.secs .kpi b{font-size:18px}
+.log{font-size:13px;color:var(--soft)}.log div{padding:8px 18px;border-bottom:1px solid var(--line)}.log div:last-child{border:0}.log span{color:var(--faint);margin-right:10px;font-variant-numeric:tabular-nums}
+.back{all:unset;cursor:pointer;color:var(--faint);font-size:13px;display:inline-flex;gap:6px;align-items:center;margin-bottom:10px}.back:hover{color:var(--accent)}
+/* side panel */
+.sv-bg{position:fixed;inset:0;background:rgba(10,20,15,.38);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.sv{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--card);border-left:1px solid var(--line);transform:translateX(100%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),visibility .28s;padding:24px;overflow:auto;z-index:21}
+.sv.on{transform:none;visibility:visible}.sv-bg.on{opacity:1;pointer-events:auto}
+html:has(.sv.on){overflow:hidden}
+.sv h2{margin:0 0 4px;font-size:18px}.sv>p{margin:0 0 6px;color:var(--faint)}.sv .x{position:absolute;top:16px;right:16px;background:none;border:0;cursor:pointer;color:var(--faint);font-size:22px;line-height:1}
+.hint{font-size:12.5px;color:var(--faint);margin-top:6px}
+.prev{margin-top:18px;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px;color:var(--soft);background:var(--raised)}
+.drop{border:1.5px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--faint);cursor:pointer;transition:border-color .15s}.drop:hover,.drop.on{border-color:var(--accent);color:var(--accent)}.drop b{color:var(--ink)}
+.keybox{margin-top:12px;padding:12px;border:1px solid var(--accent);border-radius:10px;background:var(--accent-soft);word-break:break-all;font:13px ui-monospace,Menlo,monospace}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-size:13.5px;font-weight:500;opacity:0;transition:.25s;z-index:40;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.view{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line);gap:8px}
+.brand{padding:4px 8px}.brand em{display:none}.org{margin:0 0 0 auto;padding:6px 8px}.org small{display:none}.org .lg{width:26px;height:26px}
+nav{flex-direction:row;overflow-x:auto;width:100%;min-width:0;scrollbar-width:none}nav button{white-space:nowrap}.me{display:none}
+main{padding:20px 16px 70px}.card{overflow-x:auto}td,th{padding:10px 12px}.pill{white-space:normal}td.r .btn{padding:6px 9px}.row{flex-wrap:wrap}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hide-s{display:none}.tools input{max-width:none}}
+@media print{aside,.acts,.back,.tools,.toast{display:none!important}.app{display:block}main{padding:0}.card,.kpi{box-shadow:none;break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="gbox">
+    <div class="gbrand"><img src="../assets/icons/icon-32.png" alt="">HV <span>ASSESS</span></div>
+    <div class="gcard" id="gcard"></div>
+    <div class="gfoot">Partner Console for companies that run their tests on HV Assess.</div>
+  </div>
+</div>
+<div class="app hide" id="app">
+  <aside>
+    <div class="brand"><img src="../assets/icons/icon-32.png" alt="">HV <span>ASSESS</span><em>Partner</em></div>
+    <div class="org" id="org" title="Switch company"></div>
+    <nav id="nav"></nav>
+    <div class="me"><span id="meEmail"></span><div class="row2"><button class="btn ghost sm" id="themeBtn">Dark mode</button><button class="btn ghost sm" id="outBtn">Sign out</button></div></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div class="sv-bg" id="svbg"></div>
+<div class="sv" id="sv"></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SK = "hva-sess", DIRECT = "https://haritt-join.harittgroup.workers.dev";
+let SESS = ""; try { SESS = localStorage.getItem(SK) || ""; } catch (e) {}
+let ME = null, P = "", D = null, VIEW = "cand", FILTER = "all", Q = "", RID = "";
+const ICONS = {
+  cand: '<path d="M117.25 157.92a60 60 0 1 0-66.5 0a95.83 95.83 0 0 0-47.22 37.71a8 8 0 1 0 13.4 8.74a80 80 0 0 1 134.14 0a8 8 0 0 0 13.4-8.74a95.83 95.83 0 0 0-47.22-37.71M40 108a44 44 0 1 1 44 44a44.05 44.05 0 0 1-44-44m210.14 98.7a8 8 0 0 1-11.07-2.33A79.83 79.83 0 0 0 172 168a8 8 0 0 1 0-16a44 44 0 1 0-16.34-84.87a8 8 0 1 1-5.94-14.85a60 60 0 0 1 55.53 105.64a95.83 95.83 0 0 1 47.22 37.71a8 8 0 0 1-2.33 11.07"/>',
+  tests: '<path d="M213.66 82.34l-56-56A8 8 0 0 0 152 24H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a8 8 0 0 0-2.34-5.66M160 51.31L188.69 80H160ZM200 216H56V40h88v48a8 8 0 0 0 8 8h48z"/>',
+  res: '<path d="M224 200h-8V40a8 8 0 0 0-8-8h-56a8 8 0 0 0-8 8v40H96a8 8 0 0 0-8 8v40H48a8 8 0 0 0-8 8v64h-8a8 8 0 0 0 0 16h192a8 8 0 0 0 0-16M160 48h40v152h-40Zm-56 48h40v104h-40Zm-48 48h32v56H56Z"/>',
+  team: '<path d="M230.92 212c-15.23-26.33-38.7-45.21-66.09-54.16a72 72 0 1 0-73.66 0c-27.39 8.94-50.86 27.82-66.09 54.16a8 8 0 1 0 13.85 8c18.84-32.56 52.14-52 89.07-52s70.23 19.44 89.07 52a8 8 0 1 0 13.85-8M72 96a56 56 0 1 1 56 56a56.06 56.06 0 0 1-56-56"/>',
+  api: '<path d="M69.12 94.15L28.5 128l40.62 33.85a8 8 0 1 1-10.24 12.29l-48-40a8 8 0 0 1 0-12.29l48-40a8 8 0 0 1 10.24 12.3m176 27.7l-48-40a8 8 0 1 0-10.24 12.3L227.5 128l-40.62 33.85a8 8 0 1 0 10.24 12.29l48-40a8 8 0 0 0 0-12.29M162.73 32.48a8 8 0 0 0-10.25 4.79l-64 176a8 8 0 0 0 4.79 10.26A8 8 0 0 0 96 224a8 8 0 0 0 7.52-5.27l64-176a8 8 0 0 0-4.79-10.25"/>',
+  partners: '<path d="M240 208h-16V96a16 16 0 0 0-16-16h-64V32a16 16 0 0 0-24.88-13.32L39.12 72A16 16 0 0 0 32 85.34V208H16a8 8 0 0 0 0 16h224a8 8 0 0 0 0-16M208 96v112h-64V96ZM48 85.34L128 32v176H48ZM112 112v16a8 8 0 0 1-16 0v-16a8 8 0 1 1 16 0m-32 0v16a8 8 0 0 1-16 0v-16a8 8 0 1 1 16 0m0 56v16a8 8 0 0 1-16 0v-16a8 8 0 0 1 16 0m32 0v16a8 8 0 0 1-16 0v-16a8 8 0 0 1 16 0"/>'
+};
+const svg = k => '<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">' + ICONS[k] + "</svg>";
+const ERR = { login: "Please sign in again.", not_allowed: "You do not have access to this.", admin_only: "Only admins can do this.", email: "Enter a valid email address.", name: "Enter the candidate's name.", test: "Pick a test.", no_questions: "This test has no questions yet. Upload questions first.", bad_code: "That code is not right.", locked: "Too many wrong codes. Try again in an hour.", wait: "Too many codes sent. Try again in an hour.", mail: "The email could not be sent. Try again.", closed: "This invite is already finished or cancelled.", last_admin: "Keep at least one admin.", logo: "Logo must be a PNG, JPG or WEBP under 150 KB.", url: "Webhook URL must start with https://", slug: "Use 2 to 31 small letters, numbers or dashes.", exists: "A company with this link name already exists.", title: "Enter a test name.", empty: "The file has no questions.", too_many: "Too many questions or keys.", network: "Could not connect. Check your internet and try again.", server: "Something went wrong. Please try again." };
+const errText = r => (r && r.rows ? r.rows.join("\n") : ERR[r && r.error] || (r && r.error) || ERR.network);
+
+async function call(action, x) {
+  const body = Object.assign({ action, psess: SESS, p: P }, x || {});
+  const go = (u, b) => fetch(u, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(b) }).then(r => { if (!r.ok && r.status !== 400) throw new Error("http"); return r.json(); });
+  let r;
+  try { r = await go(location.hostname === "assess.thehvverse.com" ? "/api/v1/console" : "https://assess.thehvverse.com/api/v1/console", body); }
+  catch (e) { try { r = await go(DIRECT, body); } catch (e2) { r = { ok: false, error: "network" }; } }
+  if (r && r.error === "login" && action !== "pa_login") { signOut(true); }
+  return r;
+}
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); }
+function busy(b, t) { if (!b) return; b.disabled = true; b._h = b.innerHTML; b.innerHTML = '<span class="spin"></span> ' + (t || ""); }
+function free(b) { if (b && b._h != null) { b.disabled = false; b.innerHTML = b._h; } }
+const fmt = (iso, time) => { if (!iso) return ""; const d = new Date(iso); return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" }) + (time ? ", " + d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }) : ""); };
+const logoHtml = (p, cls) => p && p.logo ? `<img class="${cls || "lg"}" src="${esc(p.logo)}" alt="">` : `<span class="${cls || "lg"} lgx">${esc((p && p.name || "?").charAt(0))}</span>`;
+
+/* ---------- sign in ---------- */
+let GE = "";
+function gate(step) {
+  $("gate").classList.remove("hide"); $("app").classList.add("hide");
+  const g = $("gcard");
+  if (step !== "code") {
+    g.innerHTML = `<h1>Sign in</h1><p>Use your work email. We will send you a 6-digit code.</p>
+      <label for="ge">Work email</label><input id="ge" type="email" autocomplete="email" placeholder="you@company.com" value="${esc(GE)}">
+      <button class="btn full" id="gb">Send code</button><div class="err" id="gerr"></div>`;
+    const inp = $("ge"), b = $("gb"); inp.focus();
+    const go = async () => { GE = inp.value.trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(GE)) { $("gerr").textContent = ERR.email; return; }
+      busy(b, "Sending…"); const r = await call("pa_login_code", { email: GE }); free(b); if (!r.ok) { $("gerr").textContent = errText(r); return; } gate("code"); };
+    b.onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); };
+  } else {
+    g.innerHTML = `<h1>Check your email</h1><p>If <b>${esc(GE)}</b> has access, a code is on its way. It works for 15 minutes.</p>
+      <label for="gc">Code</label><input id="gc" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code" style="letter-spacing:.3em;font-size:20px">
+      <button class="btn full" id="gb">Sign in</button><div class="err" id="gerr"></div>
+      <p style="margin:14px 0 0;font-size:13px"><a href="#" id="gback">Use another email</a></p>`;
+    const inp = $("gc"), b = $("gb"); inp.focus();
+    const go = async () => { if (inp.value.length !== 6) { $("gerr").textContent = "Enter all 6 digits."; return; }
+      busy(b, "Checking…"); const r = await call("pa_login", { email: GE, code: inp.value }); free(b);
+      if (!r.ok) { $("gerr").textContent = errText(r); return; }
+      SESS = r.sess; try { localStorage.setItem(SK, SESS); } catch (e) {} ME = r; start(); };
+    inp.oninput = () => { inp.value = inp.value.replace(/\D/g, "").slice(0, 6); if (inp.value.length === 6) go(); };
+    b.onclick = go; $("gback").onclick = e => { e.preventDefault(); gate(); };
+  }
+}
+function signOut(expired) { SESS = ""; try { localStorage.removeItem(SK); } catch (e) {} ME = null; D = null; closeSv(); gate(); if (expired) toast("Your session ended. Please sign in again."); }
+
+/* ---------- app shell ---------- */
+async function start() {
+  const qs = new URLSearchParams(location.search);
+  if (!ME.partners.length) { $("gcard").innerHTML = `<h1>No company yet</h1><p>${esc(ME.email)} is not part of any company on HV Assess. Ask your company admin to add you.</p><button class="btn ghost full" id="gout">Sign out</button>`; $("gate").classList.remove("hide"); $("gout").onclick = () => signOut(); return; }
+  let last = ""; try { last = localStorage.getItem("hva-p") || ""; } catch (e) {}
+  const want = qs.get("p") || last;
+  P = ME.partners.some(x => x.slug === want) ? want : ME.partners[0].slug;
+  if (qs.get("r")) { VIEW = "res"; RID = qs.get("r"); }
+  $("gate").classList.add("hide"); $("app").classList.remove("hide");
+  $("meEmail").textContent = ME.email;
+  await load();
+}
+async function load(keep) {
+  if (!keep) $("main").innerHTML = '<div class="empty"><span class="spin"></span></div>';
+  const r = await call("pa_overview"); if (!r.ok) { if (r.error !== "login") $("main").innerHTML = `<div class="empty"><b>Could not load</b>${esc(errText(r))}</div>`; return; }
+  D = r; try { localStorage.setItem("hva-p", P); } catch (e) {}
+  shell(); render();
+}
+function shell() {
+  const pt = D.partner, admin = pt.role === "admin", many = ME.partners.length > 1;
+  $("org").innerHTML = logoHtml(pt) + `<div style="min-width:0"><b>${esc(pt.name)}</b><small>${admin ? "Admin" : "Member"}${many ? " · switch" : ""}</small></div>` +
+    (many ? `<select id="orgSel" aria-label="Switch company">${ME.partners.map(x => `<option value="${esc(x.slug)}"${x.slug === P ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select>` : "");
+  if (many) $("orgSel").onchange = e => { P = e.target.value; VIEW = "cand"; RID = ""; load(); };
+  const items = [["cand", "Candidates"], ["tests", "Tests"], ["res", "Results"], ["team", "Team"], ["api", "Settings & API"]].concat(ME.owner ? [["partners", "Partners"]] : []);
+  $("nav").innerHTML = items.map(i => `<button data-v="${i[0]}" class="${VIEW === i[0] ? "on" : ""}">${svg(i[0])}${i[1]}</button>`).join("");
+  $("nav").querySelectorAll("button").forEach(b => b.onclick = () => { VIEW = b.dataset.v; RID = ""; history.replaceState(null, "", location.pathname); shell(); render(); });
+}
+function render() {
+  const m = $("main"); m.classList.remove("view"); void m.offsetWidth; m.classList.add("view");
+  ({ cand: vCand, tests: vTests, res: vRes, team: vTeam, api: vApi, partners: vPartners }[VIEW] || vCand)(m);
+  window.scrollTo(0, 0);
+}
+const ST = { sent: ["Sent · not opened", ""], opened: ["Opened · not started", ""], running: ["In progress", ""], expired: ["Link expired", "no"], cancelled: ["Cancelled", ""] };
+function statusPill(r) {
+  if (r.state === "done" && r.res) return `<span class="pill ${r.res.pass ? "ok" : "no"}">${r.res.pct}% · ${r.res.pass ? "Passed" : "Not passed"}</span>`;
+  if (r.state === "running" && r.end) { const left = Math.max(0, Math.round((new Date(r.end) - Date.now()) / 60000)); return `<span class="pill">In progress · ${left} min left</span>`; }
+  const s = ST[r.state] || [r.state, ""]; return `<span class="pill ${s[1]}">${s[0]}</span>`;
+}
+
+/* ---------- Candidates ---------- */
+function vCand(m) {
+  const inv = D.inv, done = inv.filter(r => r.state === "done"), pass = done.filter(r => r.res && r.res.pass).length;
+  const F = { all: () => true, open: r => r.state === "sent" || r.state === "opened", running: r => r.state === "running", done: r => r.state === "done", closed: r => r.state === "expired" || r.state === "cancelled" };
+  const q = Q.toLowerCase(), list = inv.filter(F[FILTER]).filter(r => !q || (r.name + " " + r.email + " " + r.title + " " + (r.ref || "")).toLowerCase().includes(q));
+  m.innerHTML = `<div class="head"><div><h1 class="t">Candidates</h1><p>Send a test and follow it until the result.</p></div><div class="acts"><button class="btn ghost" id="csvAll" title="Download every invite and score as a CSV file (opens in Excel)">Export CSV</button><button class="btn ghost" id="many">Send to many</button><button class="btn" id="send">+ Send test</button></div></div>
+    <div class="kpis"><div class="kpi"><small>Sent</small><b>${inv.length}</b></div><div class="kpi"><small>In progress</small><b>${inv.filter(F.running).length}</b></div><div class="kpi"><small>Completed</small><b>${done.length}</b></div><div class="kpi"><small>Pass rate</small><b>${done.length ? Math.round(pass * 100 / done.length) + "%" : "—"}</b></div></div>
+    <div class="tools"><input id="q" placeholder="Search name, email or test" value="${esc(Q)}"><div class="chips">${[["all", "All"], ["open", "Not started"], ["running", "In progress"], ["done", "Completed"], ["closed", "Expired / cancelled"]].map(c => `<button class="chip${FILTER === c[0] ? " on" : ""}" data-f="${c[0]}">${c[1]}</button>`).join("")}</div></div>
+    <div class="card">${list.length ? `<table><tr><th>Candidate</th><th class="hide-s">Test</th><th class="hide-s">Sent</th><th>Status</th><th></th></tr>${list.map(r => `<tr class="${r.state === "done" ? "click" : ""}" data-id="${esc(r.id)}"><td><b>${esc(r.name)}</b><small>${esc(r.email)}${r.ref ? " · " + esc(r.ref) : ""}</small></td><td class="hide-s">${esc(r.title)}</td><td class="hide-s">${fmt(r.sent)}${r.n ? `<small>Reminded ${r.n}×</small>` : ""}</td><td>${statusPill(r)}</td><td class="r">${rowActs(r)}</td></tr>`).join("")}</table>`
+      : `<div class="empty"><b>${inv.length ? "No match" : "No candidates yet"}</b>${inv.length ? "Try another search or filter." : "Send your first test with “+ Send test”."}</div>`}</div>`;
+  $("send").onclick = () => sendPanel(); $("many").onclick = () => manyPanel(); $("csvAll").onclick = exportAll;
+  $("q").oninput = e => { Q = e.target.value; const pos = e.target.selectionStart; vCand(m); const i = $("q"); i.focus(); i.setSelectionRange(pos, pos); };
+  m.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { FILTER = b.dataset.f; vCand(m); });
+  m.querySelectorAll("tr.click").forEach(tr => tr.onclick = e => { if (e.target.closest("button")) return; openResult(tr.dataset.id); });
+  m.querySelectorAll("[data-act]").forEach(b => b.onclick = () => rowAct(b, b.dataset.act, b.dataset.id));
+}
+function rowActs(r) {
+  if (r.state === "done") return `<button class="btn ghost sm" data-act="view" data-id="${esc(r.id)}">View</button>`;
+  if (r.state === "cancelled") return "";
+  const a = [];
+  if (r.state !== "running") a.push(`<button class="btn ghost sm" data-act="remind" data-id="${esc(r.id)}" title="Email the same link again${r.state === "expired" ? " and open it for more days" : ""}">${r.state === "expired" ? "Send again" : "Remind"}</button>`);
+  if (r.state === "sent" || r.state === "opened") a.push(`<button class="btn ghost sm hide-s" data-act="extend" data-id="${esc(r.id)}" title="Keep the link open 7 more days">+7 days</button>`);
+  if (r.state !== "running") a.push(`<button class="btn danger sm hide-s" data-act="cancel" data-id="${esc(r.id)}" title="The link stops working">Cancel</button>`);
+  return a.join(" ");
+}
+async function rowAct(b, act, id) {
+  if (act === "view") return openResult(id);
+  if (act === "cancel" && !confirm("Cancel this test? The link will stop working.")) return;
+  busy(b); const r = await call({ remind: "pa_remind", extend: "pa_extend", cancel: "pa_cancel" }[act], { id, days: 7 }); free(b);
+  if (!r.ok) return toast(errText(r));
+  toast({ remind: "Reminder sent to " + r.row.email, extend: "Link open till " + fmt(r.row.exp), cancel: "Test cancelled" }[act]); upRow(r.row); vCand($("main"));
+}
+function upRow(row) { const i = D.inv.findIndex(x => x.id === row.id); if (i >= 0) D.inv[i] = row; else D.inv.unshift(row); }
+function testOpts(sel) { return D.partner.tests.map(t => `<option value="${esc(t.slug)}"${t.slug === sel ? " selected" : ""}${t.n ? "" : " disabled"}>${esc(t.title)}${t.n ? " · " + t.n + " questions" : " · no questions yet"}</option>`).join(""); }
+function sendPanel() {
+  const t0 = (D.partner.tests.find(t => t.n) || {}).slug;
+  if (!t0) return toast("Add a test with questions first (Tests).");
+  openSv(`<h2>Send test</h2><p>The candidate gets a secure link by email.</p>
+    <label>Candidate name</label><input id="sn" placeholder="Full name" autocomplete="off">
+    <label>Email</label><input id="se" type="email" placeholder="name@example.com" autocomplete="off">
+    <label>Test</label><select id="st">${testOpts(t0)}</select>
+    <label>Link valid for</label><select id="sd"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="14">14 days</option><option value="30">30 days</option></select>
+    <label>Your reference <span style="font-weight:400;color:var(--faint)">(optional)</span></label><input id="sr" placeholder="e.g. job ID or application ID">
+    <div class="prev"><b style="color:var(--ink)">Email</b><br>From: ${esc(D.partner.sender)}<br>Subject: Your <span id="stt"></span></div>
+    <div class="acts" style="margin-top:20px"><button class="btn" id="sgo">Send test</button><button class="btn ghost" data-close>Cancel</button></div><div class="err" id="serr"></div>`);
+  const upd = () => { const t = D.partner.tests.find(x => x.slug === $("st").value); $("stt").textContent = t ? t.title : ""; }; upd(); $("st").onchange = upd; $("sn").focus();
+  $("sgo").onclick = async () => {
+    const b = $("sgo"); busy(b, "Sending…");
+    const r = await call("pa_invite", { name: $("sn").value, email: $("se").value, test: $("st").value, days: $("sd").value, ref: $("sr").value }); free(b);
+    if (!r.ok) { $("serr").textContent = errText(r); return; }
+    upRow(r.row); closeSv(); toast("Test sent to " + r.row.email); FILTER = "all"; vCand($("main"));
+  };
+}
+function manyPanel() {
+  const t0 = (D.partner.tests.find(t => t.n) || {}).slug; if (!t0) return toast("Add a test with questions first (Tests).");
+  openSv(`<h2>Send to many</h2><p>One candidate per line: <b>name, email</b>. Up to 50 at a time.</p>
+    <label>Candidates</label><textarea id="mt" placeholder="Asha Verma, asha@example.com&#10;Ravi Kumar, ravi@example.com"></textarea>
+    <label>Test</label><select id="ms">${testOpts(t0)}</select>
+    <label>Link valid for</label><select id="md"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="14">14 days</option></select>
+    <div class="acts" style="margin-top:20px"><button class="btn" id="mgo">Send tests</button><button class="btn ghost" data-close>Cancel</button></div><div class="err" id="merr" style="white-space:pre-line"></div>`);
+  $("mgo").onclick = async () => {
+    const lines = $("mt").value.split(/\n+/).map(l => l.trim()).filter(Boolean), rows = [], bad = [];
+    lines.forEach((l, i) => { const p = l.split(/[,;\t]/).map(x => x.trim()); const em = p.find(x => /@/.test(x)) || "", nm = p.filter(x => x !== em).join(" ").trim(); if (!nm || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) bad.push("Line " + (i + 1)); else rows.push({ name: nm, email: em }); });
+    if (bad.length) { $("merr").textContent = "Fix these lines (need name, email): " + bad.join(", "); return; }
+    if (!rows.length || rows.length > 50) { $("merr").textContent = "Add 1 to 50 candidates."; return; }
+    const b = $("mgo"); let okN = 0; const fails = [];
+    for (let i = 0; i < rows.length; i++) { b.disabled = true; b.innerHTML = `<span class="spin"></span> Sending ${i + 1} of ${rows.length}…`;
+      const r = await call("pa_invite", Object.assign({ test: $("ms").value, days: $("md").value }, rows[i])); if (r.ok) { okN++; upRow(r.row); } else fails.push(rows[i].email + ": " + errText(r)); }
+    b.disabled = false; b.textContent = "Send tests";
+    if (fails.length) $("merr").textContent = okN + " sent. Not sent:\n" + fails.join("\n"); else { closeSv(); toast(okN + " tests sent"); }
+    vCand($("main"));
+  };
+}
+function csvCell(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function download(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + text], { type: type || "text/csv" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+function exportAll() {
+  const head = ["Invite ID", "Candidate", "Email", "Reference", "Test", "Status", "Sent", "Started", "Score", "Total", "Percent", "Result", "Minutes", "Left page"];
+  const rows = D.inv.map(r => [r.id, r.name, r.email, r.ref, r.title, r.state, r.sent, r.start, r.res ? r.res.right : "", r.res ? r.res.total : "", r.res ? r.res.pct : "", r.res ? (r.res.pass ? "Passed" : "Not passed") : "", r.res ? r.res.mins : "", r.res ? r.res.blur : ""]);
+  download("hv-assess-" + P + "-candidates.csv", [head].concat(rows).map(r => r.map(csvCell).join(",")).join("\n"));
+}
+
+/* ---------- Results ---------- */
+function vRes(m) {
+  if (RID) return vResult(m, RID);
+  const done = D.inv.filter(r => r.state === "done" && r.res);
+  m.innerHTML = `<div class="head"><div><h1 class="t">Results</h1><p>Every completed test. Candidates never see their score.</p></div><div class="acts"><button class="btn ghost" id="csvAll">Export CSV</button></div></div>
+    <div class="card">${done.length ? `<table><tr><th>Candidate</th><th class="hide-s">Test</th><th class="hide-s">Finished</th><th>Score</th><th class="hide-s">Time</th></tr>${done.map(r => `<tr class="click" data-id="${esc(r.id)}"><td><b>${esc(r.name)}</b><small>${esc(r.email)}</small></td><td class="hide-s">${esc(r.title)}</td><td class="hide-s">${fmt(r.res.at, 1)}</td><td>${statusPill(r)}</td><td class="hide-s">${r.res.mins} min</td></tr>`).join("")}</table>` : `<div class="empty"><b>No results yet</b>Results appear here as soon as a candidate submits.</div>`}</div>`;
+  $("csvAll").onclick = exportAll;
+  m.querySelectorAll("tr.click").forEach(tr => tr.onclick = () => openResult(tr.dataset.id));
+}
+function openResult(id) { VIEW = "res"; RID = id; shell(); render(); }
+async function vResult(m, id) {
+  m.innerHTML = '<div class="empty"><span class="spin"></span></div>';
+  const r = await call("pa_result", { id }); if (VIEW !== "res" || RID !== id) return;
+  if (!r.ok) { m.innerHTML = `<button class="back" id="bk">← All results</button><div class="empty"><b>Could not open</b>${esc(errText(r))}</div>`; $("bk").onclick = () => { RID = ""; render(); }; return; }
+  upRow(r.row); const w = r.row, d = r.done;
+  const logTxt = { sent: "Test sent", remind: "Reminder sent", auto_remind: "Automatic reminder sent", extend: "Link extended", opened: "Link opened", verified: "Email code confirmed", started: "Test started", submitted: "Submitted", cancel: "Cancelled" };
+  const log = `<div class="sec">Activity</div><div class="card log">${(r.log || []).map(l => `<div><span>${fmt(l.at, 1)}</span>${esc(logTxt[l.k] || l.k)}${l.k === "submitted" ? (l.v === "time" ? " (time ran out)" : " by the candidate") : ""}${l.by && !/^api:/.test(l.by) ? " · " + esc(l.by) : ""}</div>`).join("")}</div>`;
+  if (!d) { m.innerHTML = `<button class="back" id="bk">← Back</button><div class="head"><div><h1 class="t">${esc(w.name)}</h1><p>${esc(w.title)} · ${esc(w.email)}</p></div></div><div class="card"><div class="row"><div><b>Not finished yet</b><small>${statusPill(w)}</small></div></div></div>${log}`; $("bk").onclick = () => { RID = ""; VIEW = "cand"; shell(); render(); }; return; }
+  const secs = Object.keys(d.sec || {});
+  m.innerHTML = `<button class="back" id="bk">← All results</button>
+    <div class="head"><div><h1 class="t">${esc(w.name)}</h1><p>${esc(w.title)} · ${esc(w.email)}${w.ref ? " · " + esc(w.ref) : ""} · finished ${fmt(d.at, 1)}</p></div><div class="acts"><button class="btn ghost" id="rcsv">CSV</button><button class="btn ghost" id="rpdf">PDF report</button></div></div>
+    <div class="kpis"><div class="kpi"><small>Score</small><b>${d.pct}%</b></div><div class="kpi"><small>Result</small><b style="color:${d.pass ? "var(--accent)" : "var(--warn)"}">${d.pass ? "Passed" : "Not passed"}</b></div><div class="kpi"><small>Correct</small><b>${d.right} / ${d.total}</b></div><div class="kpi"><small>Time · left page</small><b>${d.mins} min · ${w.res ? w.res.blur : 0}×</b></div></div>
+    ${secs.length > 1 ? `<div class="sec">By section</div><div class="secs">${secs.map(k => { const s = d.sec[k], p = Math.round(s[0] * 100 / s[1]); return `<div class="kpi"><small>${esc(k)}</small><b>${s[0]} / ${s[1]}</b><div class="bar"><i style="width:${p}%"></i></div></div>`; }).join("")}</div>` : ""}
+    <div class="sec">Answers <span style="text-transform:none;letter-spacing:0;font-weight:500">· ${d.total - d.right} wrong or skipped</span></div>
+    <div class="chips" style="margin-bottom:10px"><button class="chip on" data-w="wrong">Wrong or skipped</button><button class="chip" data-w="all">All questions</button></div>
+    <div class="card" id="answ"></div>${log}`;
+  const draw = all => { $("answ").innerHTML = d.rows.map((x, i) => (all || !x.ok) ? `<div class="ans"><b><span class="n">${i + 1}.</span>${esc(x.q)}</b>${x.ok ? `<span class="c">✓ ${esc(x.ans)}</span>` : `<span class="x">${x.pick ? "Picked: " + esc(x.pick) : "Not answered"}</span> · <span class="c">Right: ${esc(x.ans)}</span>`}${x.s ? `<small style="color:var(--faint);margin-left:8px">${esc(x.s)}</small>` : ""}</div>` : "").join("") || '<div class="empty">Every answer is right.</div>'; };
+  draw(false);
+  m.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { m.querySelectorAll("[data-w]").forEach(c => c.classList.toggle("on", c === b)); draw(b.dataset.w === "all"); });
+  $("bk").onclick = () => { RID = ""; history.replaceState(null, "", location.pathname); render(); };
+  $("rpdf").onclick = () => { draw(true); m.querySelectorAll("[data-w]").forEach(c => c.classList.toggle("on", c.dataset.w === "all")); setTimeout(() => window.print(), 100); };
+  $("rcsv").onclick = () => download("hv-assess-" + w.id + ".csv", [["#", "Question", "Section", "Picked", "Right answer", "Correct"]].concat(d.rows.map((x, i) => [i + 1, x.q, x.s, x.pick, x.ans, x.ok ? "Yes" : "No"])).map(r => r.map(csvCell).join(",")).join("\n"));
+}
+
+/* ---------- Tests ---------- */
+function vTests(m) {
+  const admin = D.partner.role === "admin", T = D.partner.tests;
+  m.innerHTML = `<div class="head"><div><h1 class="t">Tests</h1><p>Your private question banks. Only your team can see them.</p></div>${admin ? `<div class="acts"><button class="btn" id="tnew">+ New test</button></div>` : ""}</div>
+    <div class="grid2">${T.map(t => `<div class="card tcard"><h3>${esc(t.title)}</h3>${t.about ? `<p>${esc(t.about)}</p>` : ""}<div class="meta"><span>${t.n} questions</span><span>${t.min} min</span><span>Pass ${t.pass}%</span></div>
+      <div class="acts"><button class="btn ghost sm" data-t="dl" data-s="${esc(t.slug)}" title="Download the questions as a CSV file">Download</button>${admin ? `<button class="btn ghost sm" data-t="up" data-s="${esc(t.slug)}">Upload questions</button><button class="btn ghost sm" data-t="ed" data-s="${esc(t.slug)}">Edit</button>` : ""}</div></div>`).join("")}
+      ${T.length ? "" : `<div class="card"><div class="empty"><b>No tests yet</b>${admin ? "Create one, then upload its questions from a CSV file." : "Ask your admin to add a test."}</div></div>`}</div>
+    <div class="sec">Question file format</div><div class="card"><div class="row"><div><b>CSV with one question per row</b><small>question, option_a, option_b, option_c, option_d (up to option_f), correct (A-F), section, level (E/M/H). In Excel: File › Save as › CSV.</small></div><button class="btn ghost sm" id="tpl">Template</button></div></div>`;
+  if ($("tnew")) $("tnew").onclick = () => testPanel(null);
+  $("tpl").onclick = () => download("hv-assess-question-template.csv", "question,option_a,option_b,option_c,option_d,correct,section,level\nWhat is 2 + 2?,3,4,5,6,B,Maths,E\n");
+  m.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { const t = T.find(x => x.slug === b.dataset.s); ({ dl: () => dlQs(b, t), up: () => uploadPanel(t), ed: () => testPanel(t) })[b.dataset.t](); });
+}
+async function dlQs(b, t) {
+  busy(b); const r = await call("pa_test_qs", { test: t.slug }); free(b); if (!r.ok) return toast(errText(r));
+  const L = "ABCDEF"; download(t.slug + "-questions.csv", [["question", "option_a", "option_b", "option_c", "option_d", "option_e", "option_f", "correct", "section", "level"]].concat(r.questions.map(q => [q.q].concat([0, 1, 2, 3, 4, 5].map(i => q.o[i] || ""), [L[q.a], q.s, q.d]))).map(r => r.map(csvCell).join(",")).join("\n"));
+}
+function testPanel(t) {
+  openSv(`<h2>${t ? "Edit test" : "New test"}</h2><p>${t ? "Changes apply to tests sent from now on." : "After saving, upload its questions."}</p>
+    <label>Test name</label><input id="tn" value="${esc(t ? t.title : "")}" placeholder="e.g. Sales Associate Test">
+    <label>Short description <span style="font-weight:400;color:var(--faint)">(optional)</span></label><input id="ta" value="${esc(t ? t.about : "")}" placeholder="What the test covers">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>Time (minutes)</label><input id="tm" type="number" min="5" max="240" value="${t ? t.min : 30}"></div><div><label>Pass mark (%)</label><input id="tp" type="number" min="1" max="100" value="${t ? t.pass : 60}"></div></div>
+    <div class="acts" style="margin-top:20px"><button class="btn" id="tgo">Save</button><button class="btn ghost" data-close>Cancel</button>${t ? `<span style="flex:1"></span><button class="btn danger" id="tdel">Delete test</button>` : ""}</div><div class="err" id="terr"></div>`);
+  $("tn").focus();
+  $("tgo").onclick = async () => { const b = $("tgo"); busy(b, "Saving…"); const r = await call("pa_test_save", { test: { slug: t && t.slug, title: $("tn").value, about: $("ta").value, min: $("tm").value, pass: $("tp").value } }); free(b);
+    if (!r.ok) { $("terr").textContent = errText(r); return; } D.partner = r.partner; closeSv(); toast("Test saved"); vTests($("main")); if (!t) uploadPanel(D.partner.tests.find(x => x.slug === r.slug)); };
+  if ($("tdel")) $("tdel").onclick = async () => { if (!confirm("Delete “" + t.title + "”? Tests already sent keep working and keep their results.")) return; const r = await call("pa_test_del", { test: t.slug }); if (!r.ok) return toast(errText(r)); D.partner = r.partner; closeSv(); toast("Test deleted"); vTests($("main")); };
+}
+function parseCsv(text) {
+  const rows = []; let row = [], cell = "", q = false;
+  text = text.replace(/^﻿/, "");
+  for (let i = 0; i < text.length; i++) { const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true; else if (c === "," || c === "\t" || c === ";" && !text.includes(",")) { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c; }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+function toQuestions(rows) {
+  if (!rows.length) return { err: "The file is empty." };
+  const h = rows[0].map(x => x.trim().toLowerCase().replace(/\s+/g, "_")), hasHead = h.includes("question");
+  const col = n => h.indexOf(n), body = hasHead ? rows.slice(1) : rows;
+  const qi = hasHead ? col("question") : 0, oi = hasHead ? ["option_a", "option_b", "option_c", "option_d", "option_e", "option_f"].map(col) : [1, 2, 3, 4], ci = hasHead ? col("correct") : 5, si = hasHead ? col("section") : 6, li = hasHead ? col("level") : 7;
+  const out = [], errs = [];
+  body.forEach((r, n) => { const o = oi.filter(i => i >= 0).map(i => (r[i] || "").trim()).filter(Boolean), c = String(r[ci] || "").trim().toUpperCase();
+    let a = /^[A-F]$/.test(c) ? "ABCDEF".indexOf(c) : /^[1-6]$/.test(c) ? Number(c) - 1 : o.findIndex(x => x.toUpperCase() === c);
+    if (!(r[qi] || "").trim() || o.length < 2 || !(a >= 0 && a < o.length)) errs.push("Row " + (n + (hasHead ? 2 : 1)));
+    else out.push({ q: r[qi].trim(), o, a, s: si >= 0 ? (r[si] || "").trim() : "", d: li >= 0 ? (r[li] || "").trim() : "" }); });
+  return { qs: out, errs };
+}
+function uploadPanel(t) {
+  if (!t) return;
+  openSv(`<h2>Upload questions</h2><p>${esc(t.title)} · now ${t.n} questions. The file replaces all questions. Tests already sent are not changed.</p>
+    <div class="drop" id="drop"><b>Choose a CSV file</b><br>or drop it here<input type="file" id="fi" accept=".csv,.tsv,.txt,text/csv" class="hide"></div>
+    <div class="hint">Columns: question, option_a … option_d (up to option_f), correct (A-F), section, level. <a href="#" id="tpl2">Download template</a></div>
+    <div id="pv"></div><div class="err" id="uerr" style="white-space:pre-line"></div>`);
+  let parsed = null;
+  $("tpl2").onclick = e => { e.preventDefault(); download("hv-assess-question-template.csv", "question,option_a,option_b,option_c,option_d,correct,section,level\nWhat is 2 + 2?,3,4,5,6,B,Maths,E\n"); };
+  const read = f => { if (!f) return; if (f.size > 2e6) { $("uerr").textContent = "File is too big (max 2 MB)."; return; }
+    const fr = new FileReader(); fr.onload = () => { const r = toQuestions(parseCsv(String(fr.result)));
+      if (r.err) { $("uerr").textContent = r.err; return; }
+      if (r.errs.length) { $("uerr").textContent = "These rows need a question, at least 2 options and the correct option (A-F):\n" + r.errs.slice(0, 15).join(", ") + (r.errs.length > 15 ? " …" : ""); $("pv").innerHTML = ""; return; }
+      parsed = r.qs; $("uerr").textContent = "";
+      $("pv").innerHTML = `<div class="prev"><b style="color:var(--ink)">${parsed.length} questions found</b><br>First: ${esc(parsed[0].q)}<br>Right answer: ${esc(parsed[0].o[parsed[0].a])}</div><div class="acts" style="margin-top:16px"><button class="btn" id="ugo">Replace questions</button><button class="btn ghost" data-close>Cancel</button></div>`;
+      bindClose(); $("ugo").onclick = async () => { const b = $("ugo"); busy(b, "Uploading…"); const r2 = await call("pa_test_upload", { test: t.slug, questions: parsed }); free(b);
+        if (!r2.ok) { $("uerr").textContent = errText(r2); return; } D.partner = r2.partner; closeSv(); toast(r2.n + " questions saved"); vTests($("main")); };
+    }; fr.readAsText(f); };
+  const d = $("drop"), fi = $("fi"); d.onclick = () => fi.click(); fi.onchange = () => read(fi.files[0]);
+  d.ondragover = e => { e.preventDefault(); d.classList.add("on"); }; d.ondragleave = () => d.classList.remove("on"); d.ondrop = e => { e.preventDefault(); d.classList.remove("on"); read(e.dataTransfer.files[0]); };
+}
+
+/* ---------- Team ---------- */
+function vTeam(m) {
+  const admin = D.partner.role === "admin", T = D.partner.team;
+  m.innerHTML = `<div class="head"><div><h1 class="t">Team</h1><p>People from ${esc(D.partner.name)} who can send tests and see results. Admins also manage tests, team and settings.</p></div>${admin ? `<div class="acts"><button class="btn" id="madd">+ Add person</button></div>` : ""}</div>
+    <div class="card">${T.map(t => `<div class="row"><div><b>${esc(t.n || t.e.split("@")[0])}</b><small>${esc(t.e)}${t.e === D.me ? " · you" : ""}</small></div><div class="acts" style="align-items:center"><span class="pill ${t.r === "admin" ? "ok" : ""}">${t.r === "admin" ? "Admin" : "Member"}</span>${admin && t.e !== D.me ? `<button class="btn ghost sm" data-role="${esc(t.e)}" data-r="${t.r === "admin" ? "member" : "admin"}">Make ${t.r === "admin" ? "member" : "admin"}</button><button class="btn danger sm" data-del="${esc(t.e)}">Remove</button>` : ""}</div></div>`).join("")}</div>
+    <p class="hint" style="margin-top:12px">Everyone here gets an email when a candidate finishes. They sign in at this page with their own email and a code.</p>`;
+  if ($("madd")) $("madd").onclick = () => {
+    openSv(`<h2>Add person</h2><p>They sign in with this email. We send them a short note.</p><label>Name <span style="font-weight:400;color:var(--faint)">(optional)</span></label><input id="an"><label>Work email</label><input id="ae" type="email" placeholder="name@company.com"><label>Access</label><select id="ar"><option value="member">Member: send tests, see results</option><option value="admin">Admin: also tests, team, settings</option></select><div class="acts" style="margin-top:20px"><button class="btn" id="ago">Add</button><button class="btn ghost" data-close>Cancel</button></div><div class="err" id="aerr"></div>`);
+    $("ae").focus(); $("ago").onclick = async () => { const b = $("ago"); busy(b, "Adding…"); const r = await call("pa_member_add", { email: $("ae").value, name: $("an").value, role: $("ar").value }); free(b); if (!r.ok) { $("aerr").textContent = errText(r); return; } D.partner = r.partner; closeSv(); toast("Added"); vTeam($("main")); };
+  };
+  m.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { if (!confirm("Remove " + b.dataset.del + "? They lose access at once.")) return; busy(b); const r = await call("pa_member_del", { email: b.dataset.del }); free(b); if (!r.ok) return toast(errText(r)); D.partner = r.partner; toast("Removed"); vTeam($("main")); });
+  m.querySelectorAll("[data-role]").forEach(b => b.onclick = async () => { busy(b); const r = await call("pa_member_add", { email: b.dataset.role, role: b.dataset.r, notify: false }); free(b); if (!r.ok) return toast(errText(r)); D.partner = r.partner; toast("Access changed"); vTeam($("main")); });
+}
+
+/* ---------- Settings & API ---------- */
+function vApi(m) {
+  const pt = D.partner, admin = pt.role === "admin", base = "https://assess.thehvverse.com/api/v1";
+  m.innerHTML = `<div class="head"><div><h1 class="t">Settings & API</h1><p>How ${esc(pt.name)} appears to candidates, and access for your own system.</p></div></div>
+    ${admin ? `<div class="sec">Brand</div><div class="card">
+      <div class="row"><div style="display:flex;gap:12px;align-items:center">${logoHtml(pt, "lgx")}<div><b>Logo</b><small>Square PNG/JPG, shown on the test page and emails</small></div></div><div class="acts"><button class="btn ghost sm" id="lgb">Change logo</button><input type="file" id="lgf" accept="image/png,image/jpeg,image/webp" class="hide"></div></div>
+      <div class="row"><div style="flex:1"><b>Company name</b><small>Shown to candidates</small><input id="bn" value="${esc(pt.name)}" style="margin-top:8px;max-width:360px"></div></div>
+      <div class="row"><div style="flex:1"><b>Email sender name</b><small>Candidates see this as the sender</small><input id="bs" value="${esc(pt.sender)}" style="margin-top:8px;max-width:360px"></div><button class="btn sm" id="bsave">Save</button></div></div>
+
+    <div class="sec">API keys</div><div class="card">
+      ${pt.keys.length ? pt.keys.map(k => `<div class="row"><div><b>${esc(k.label)}</b><small><code>hva_live_••••${esc(k.last4)}</code> · created ${fmt(k.at)}${k.used ? " · last used " + fmt(k.used, 1) : " · not used yet"}</small></div><button class="btn danger sm" data-kd="${esc(k.id)}">Revoke</button></div>`).join("") : `<div class="row"><div><b>No keys yet</b><small>Create one to send tests from your own system (ATS, HR software).</small></div></div>`}
+      <div class="row"><div style="flex:1;display:flex;gap:8px;flex-wrap:wrap"><input id="kl" placeholder="Key name, e.g. Our ATS" style="max-width:260px"><button class="btn sm" id="knew">Create key</button></div></div><div id="kout"></div></div>
+
+    <div class="sec">Webhook</div><div class="card">
+      <div class="row"><div style="flex:1"><b>Result webhook</b><small>We POST every completed result to this URL${pt.hook.last ? ` · last call ${fmt(pt.hook.last.at, 1)}: ${pt.hook.last.ok ? "OK" : "failed (" + pt.hook.last.code + ")"}` : ""}</small><input id="hu" value="${esc(pt.hook.url)}" placeholder="https://your-system.com/hv-assess" style="margin-top:8px;max-width:420px"></div><div class="acts"><button class="btn sm" id="hsave">Save</button><button class="btn ghost sm" id="htest"${pt.hook.url ? "" : " disabled"}>Send test</button></div></div>
+      <div class="row"><div><b>Signing secret</b><small>Check the <code>X-HVA-Signature</code> header: sha256 HMAC of the body with this secret</small><code id="hsec" style="display:inline-block;margin-top:6px;word-break:break-all">${esc(pt.hook.secret.slice(0, 6))}••••••••</code></div><div class="acts"><button class="btn ghost sm" id="hshow">Show</button><button class="btn ghost sm" id="hrot">New secret</button></div></div></div>` :
+      `<div class="card"><div class="row"><div><b>Only admins can change settings</b><small>Ask an admin of ${esc(pt.name)}.</small></div></div></div>`}
+
+    <div class="sec" id="api">API guide</div><div class="card" style="padding:18px">
+      <p style="margin:0 0 12px;color:var(--soft)">Send tests and read results from your own software. Send the key as <code>Authorization: Bearer &lt;key&gt;</code>.</p>
+      <pre>// Your tests
+GET  ${base}/tests
+
+// Send a test (we email the candidate)
+POST ${base}/invites
+{ "test": "${esc((pt.tests[0] || {}).slug || "test-id")}", "name": "Asha Verma", "email": "asha@example.com", "days": 7, "ref": "JOB-42" }
+
+// One invite with its result, latest invites, cancel
+GET    ${base}/invites/&lt;id&gt;
+GET    ${base}/invites
+DELETE ${base}/invites/&lt;id&gt;
+
+// Webhook body (POST to your URL when a test is completed)
+{ "event": "test.completed", "invite": { "id", "ref", "name", "email", "test",
+  "result": { "score", "total", "percent", "passed", "minutes", "sections" } } }</pre>
+      <p class="hint">Example: <code>curl -H "Authorization: Bearer hva_live_..." ${base}/tests</code></p></div>`;
+  if (!admin) return;
+  const P2 = r => { if (!r.ok) { toast(errText(r)); return false; } D.partner = r.partner; return true; };
+  $("bsave").onclick = async () => { const b = $("bsave"); busy(b); const r = await call("pa_brand", { name: $("bn").value, sender: $("bs").value }); free(b); if (P2(r)) { toast("Saved"); shell(); vApi($("main")); } };
+  $("lgb").onclick = () => $("lgf").click();
+  $("lgf").onchange = () => { const f = $("lgf").files[0]; if (!f) return; const img = new Image(); img.onload = async () => {
+      const c = document.createElement("canvas"); c.width = c.height = 192; const x = c.getContext("2d"), s = Math.min(img.width, img.height); x.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 192, 192);
+      const data = c.toDataURL("image/png"); const r = await call("pa_brand", { logo: data }); if (P2(r)) { toast("Logo updated"); shell(); vApi($("main")); } };
+    img.onerror = () => toast("Could not read this image."); img.src = URL.createObjectURL(f); };
+  $("knew").onclick = async () => { const b = $("knew"); busy(b); const r = await call("pa_key_new", { label: $("kl").value }); free(b); if (!P2(r)) return; vApi($("main"));
+    $("kout").innerHTML = `<div class="row"><div style="flex:1"><b>Copy your key now</b><small>For safety it is shown only once.</small><div class="keybox" id="kv">${esc(r.key)}</div></div><button class="btn sm" id="kcp">Copy</button></div>`;
+    $("kcp").onclick = () => { navigator.clipboard.writeText(r.key).then(() => toast("Key copied")); }; };
+  m.querySelectorAll("[data-kd]").forEach(b => b.onclick = async () => { if (!confirm("Revoke this key? Systems using it stop working at once.")) return; const r = await call("pa_key_del", { id: b.dataset.kd }); if (P2(r)) { toast("Key revoked"); vApi($("main")); } });
+  $("hsave").onclick = async () => { const b = $("hsave"); busy(b); const r = await call("pa_hook", { url: $("hu").value }); free(b); if (P2(r)) { toast("Webhook saved"); vApi($("main")); } };
+  $("htest").onclick = async () => { const b = $("htest"); busy(b); const r = await call("pa_hook_test"); free(b); if (r.partner) D.partner = r.partner; toast(r.ok ? "Test call sent: OK" : "Test call failed" + (r.code ? " (" + r.code + ")" : "")); vApi($("main")); };
+  $("hshow").onclick = () => { $("hsec").textContent = D.partner.hook.secret; };
+  $("hrot").onclick = async () => { if (!confirm("Make a new secret? Update it in your system too.")) return; const r = await call("pa_hook", { url: D.partner.hook.url, rotate: true }); if (P2(r)) { toast("New secret made"); vApi($("main")); $("hsec").textContent = D.partner.hook.secret; } };
+}
+
+/* ---------- Partners (HV Assess owner only) ---------- */
+function vPartners(m) {
+  m.innerHTML = `<div class="head"><div><h1 class="t">Partners</h1><p>Companies that run their tests on HV Assess. Only HV Assess owners see this.</p></div><div class="acts"><button class="btn" id="pnew">+ Add company</button></div></div>
+    <div class="card">${ME.partners.map(p => `<div class="row"><div style="display:flex;gap:12px;align-items:center">${logoHtml(p, "lgx")}<div><b>${esc(p.name)}</b><small>assess.thehvverse.com/${esc(p.slug)}/</small></div></div><button class="btn ghost sm" data-open="${esc(p.slug)}">Open</button></div>`).join("")}</div>`;
+  m.querySelectorAll("[data-open]").forEach(b => b.onclick = () => { P = b.dataset.open; VIEW = "cand"; load(); });
+  $("pnew").onclick = () => {
+    openSv(`<h2>Add company</h2><p>Creates their console. Their admin gets an email to sign in.</p><label>Company name</label><input id="pn" placeholder="e.g. Acme Pvt Ltd"><label>Link name</label><input id="ps" placeholder="acme"><div class="hint">Tests open at assess.thehvverse.com/<b id="psv">acme</b>/…</div><label>Admin email</label><input id="pa" type="email" placeholder="hr@acme.com"><div class="acts" style="margin-top:20px"><button class="btn" id="pgo">Create</button><button class="btn ghost" data-close>Cancel</button></div><div class="err" id="perr"></div>`);
+    let touched = false; $("pn").oninput = () => { if (!touched) { $("ps").value = $("pn").value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30); $("psv").textContent = $("ps").value || "acme"; } };
+    $("ps").oninput = () => { touched = true; $("psv").textContent = $("ps").value || "acme"; };
+    $("pgo").onclick = async () => { const b = $("pgo"); busy(b, "Creating…"); const r = await call("pa_partner_new", { slug: $("ps").value.trim(), name: $("pn").value, admin: $("pa").value }); free(b); if (!r.ok) { $("perr").textContent = errText(r); return; } ME.partners = r.partners; closeSv(); toast("Company added"); shell(); vPartners($("main")); };
+  };
+}
+
+/* ---------- side panel ---------- */
+function bindClose() { document.querySelectorAll("#sv [data-close]").forEach(b => b.onclick = closeSv); }
+function openSv(html) { const sv = $("sv"); sv.innerHTML = '<button class="x" data-close aria-label="Close">×</button>' + html; sv.classList.add("on"); $("svbg").classList.add("on"); bindClose(); }
+function closeSv() { $("sv").classList.remove("on"); $("svbg").classList.remove("on"); }
+$("svbg").onclick = closeSv; document.addEventListener("keydown", e => { if (e.key === "Escape") closeSv(); });
+$("outBtn").onclick = () => signOut();
+const syncTheme = () => { $("themeBtn").textContent = document.documentElement.dataset.theme === "dark" ? "Light mode" : "Dark mode"; };
+$("themeBtn").onclick = () => { const r = document.documentElement, n = r.dataset.theme === "dark" ? "light" : "dark"; r.dataset.theme = n; try { localStorage.setItem("hv-theme", n); } catch (e) {} syncTheme(); }; syncTheme();
+setInterval(() => { if (D && VIEW === "cand" && !$("sv").classList.contains("on") && document.visibilityState === "visible") load(true); }, 60000);
+
+(async function boot() {
+  if (!SESS) return gate();
+  $("gcard").innerHTML = '<div class="empty"><span class="spin"></span></div>';
+  const r = await call("pa_me"); if (!r.ok) return r.error === "login" ? null : gate();
+  ME = r; start();
+})();
+})();
+</script>
+</body>
+</html>
