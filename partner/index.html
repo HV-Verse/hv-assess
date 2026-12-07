@@ -592,7 +592,7 @@ function partnerFoot(){ const n = INFO && INFO.partner ? esc(INFO.partner.name) 
 const SEG = location.pathname.split("/").filter(Boolean), PARTNER = SEG[0] || "", TEST = SEG[1] || "";
 const PQ = new URLSearchParams(location.search), ID = PQ.get("c") || "", TK = PQ.get("t") || "", VK = "hva-" + ID;
 let V = ""; try { V = sessionStorage.getItem(VK) || ""; } catch (e) {}
-let INFO = null, endAt = 0, tick = null, dirty = false, saveT = null, blurN = 0, busy = false, finished = false, codeSentTo = "", MSG = null;
+let OT = "", INFO = null, endAt = 0, tick = null, dirty = false, saveT = null, blurN = 0, busy = false, finished = false, codeSentTo = "", MSG = null;
 const ERR = { link: "This link is not valid. Please use the link from your email.", expired: "This test link has expired. Please ask the company to send it again.", cancelled: "This test was cancelled by the company.", bad_code: "That code is not right. Please check and try again.", locked: "Too many wrong codes. Please wait an hour and try again.", wait: "Too many codes sent. Please wait an hour.", code: "Your session ended. Please reload the page.", network: "Could not connect. Check your internet and try again." };
 const api = (a, x) => hvaFetch(Object.assign({ action: a, p: PARTNER, test: TEST, c: ID, t: TK, v: V }, x || {}));
 const leftMs = () => Math.max(0, endAt - Date.now());
@@ -621,13 +621,13 @@ function renderIntake(){
   const btn = document.getElementById("intake-next-btn"), inp = document.getElementById("f-code");
   if (inp) { inp.focus(); inp.addEventListener("input", () => { inp.value = inp.value.replace(/\D/g, "").slice(0, 6); if (inp.value.length === 6) btn.click(); }); }
   const rs = document.getElementById("resend");
-  if (rs) rs.addEventListener("click", () => { rs.textContent = "Sending…"; api("code").then(() => { rs.textContent = "New code sent"; }).catch(() => { rs.textContent = "Send a new code"; }); });
+  if (rs) rs.addEventListener("click", () => { rs.textContent = "Sending…"; api("code").then(r => { if (r && r.ot) OT = r.ot; rs.textContent = "New code sent"; }).catch(() => { rs.textContent = "Send a new code"; }); });
   btn.addEventListener("click", () => {
     if (btn.disabled) return;
-    if (!codeSentTo) { busyBtn(btn, "Sending…"); api("code").then(r => { if (!r.ok) throw r; codeSentTo = r.email; renderIntake(); }).catch(r => { freeBtn(btn); err(ERR[r && r.error] || ERR.network); }); return; }
+    if (!codeSentTo) { busyBtn(btn, "Sending…"); api("code").then(r => { if (!r.ok) throw r; codeSentTo = r.email; OT = r.ot || ""; renderIntake(); }).catch(r => { freeBtn(btn); err(ERR[r && r.error] || ERR.network); }); return; }
     if (inp.value.length !== 6) { err("Enter all 6 digits."); return; }
     busyBtn(btn, "Checking…");
-    api("check", { code: inp.value }).then(r => { if (!r.ok) throw r; V = r.v; try { sessionStorage.setItem(VK, V); } catch (e) {} INFO = r.info;
+    api("check", { code: inp.value, ot: OT }).then(r => { if (!r.ok) throw r; V = r.v; try { sessionStorage.setItem(VK, V); } catch (e) {} INFO = r.info || INFO;
       if (INFO.state === "done") return renderDone(); startTest(btn); }).catch(r => { freeBtn(btn); err(ERR[r && r.error] || ERR.network); });
   });
 }

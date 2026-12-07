@@ -148,7 +148,7 @@ const fmt = (iso, time) => { if (!iso) return ""; const d = new Date(iso); retur
 const logoHtml = (p, cls) => p && p.logo ? `<img class="${cls || "lg"}" src="${esc(p.logo)}" alt="">` : `<span class="${cls || "lg"} lgx">${esc((p && p.name || "?").charAt(0))}</span>`;
 
 /* ---------- sign in ---------- */
-let GE = "";
+let GE = "", GOT = "";
 function gate(step) {
   $("gate").classList.remove("hide"); $("app").classList.add("hide");
   const g = $("gcard");
@@ -158,7 +158,7 @@ function gate(step) {
       <button class="btn full" id="gb">Send code</button><div class="err" id="gerr"></div>`;
     const inp = $("ge"), b = $("gb"); inp.focus();
     const go = async () => { GE = inp.value.trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(GE)) { $("gerr").textContent = ERR.email; return; }
-      busy(b, "Sending…"); const r = await call("pa_login_code", { email: GE }); free(b); if (!r.ok) { $("gerr").textContent = errText(r); return; } gate("code"); };
+      busy(b, "Sending…"); const r = await call("pa_login_code", { email: GE }); free(b); if (!r.ok) { $("gerr").textContent = errText(r); return; } GOT = r.ot || ""; gate("code"); };
     b.onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); };
   } else {
     g.innerHTML = `<h1>Check your email</h1><p>If <b>${esc(GE)}</b> has access, a code is on its way. It works for 15 minutes.</p>
@@ -167,7 +167,7 @@ function gate(step) {
       <p style="margin:14px 0 0;font-size:13px"><a href="#" id="gback">Use another email</a></p>`;
     const inp = $("gc"), b = $("gb"); inp.focus();
     const go = async () => { if (inp.value.length !== 6) { $("gerr").textContent = "Enter all 6 digits."; return; }
-      busy(b, "Checking…"); const r = await call("pa_login", { email: GE, code: inp.value }); free(b);
+      busy(b, "Checking…"); const r = await call("pa_login", { email: GE, code: inp.value, ot: GOT }); free(b);
       if (!r.ok) { $("gerr").textContent = errText(r); return; }
       SESS = r.sess; try { localStorage.setItem(SK, SESS); } catch (e) {} ME = r; start(); };
     inp.oninput = () => { inp.value = inp.value.replace(/\D/g, "").slice(0, 6); if (inp.value.length === 6) go(); };
