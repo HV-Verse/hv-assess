@@ -1,0 +1,31 @@
+{
+  "id": "hv-assess-app",
+  "name": "HV Assess",
+  "short_name": "HV Assess",
+  "description": "Self-assessment tests with a score, a report and a personal plan.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./?src=app",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7FAF7",
+  "theme_color": "#F7FAF7",
+  "categories": ["education", "lifestyle", "productivity"],
+  "icons": [
+    { "src": "assets/icons/hv-assess-any-192-v2.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/hv-assess-any-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/hv-assess-maskable-192-v2.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icons/hv-assess-maskable-512-v2.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Maturity Assessment", "url": "tests/maturity-assessment/", "icons": [{ "src": "assets/icons/hv-assess-any-192-v2.png", "sizes": "192x192" }] },
+    { "name": "Check a scorecard", "url": "verify/", "icons": [{ "src": "assets/icons/hv-assess-any-192-v2.png", "sizes": "192x192" }] },
+    { "name": "Partner Console", "url": "console/", "icons": [{ "src": "assets/icons/hv-assess-any-192-v2.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "assets/app/phone-1.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "All tests" },
+    { "src": "assets/app/phone-2.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "A question from the Maturity Assessment" },
+    { "src": "assets/app/phone-3.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Your scorecard" },
+    { "src": "assets/app/wide-1.png", "sizes": "1440x900", "type": "image/png", "form_factor": "wide", "label": "HV Assess on a computer" }
+  ]
+}
