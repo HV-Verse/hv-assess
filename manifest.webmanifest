@@ -8,7 +8,7 @@
   "start_url": "./?src=app",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#F7FAF7",
+  "background_color": "#0B0B10",
   "theme_color": "#F7FAF7",
   "categories": ["education", "lifestyle", "productivity"],
   "icons": [
